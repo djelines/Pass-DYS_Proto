@@ -9,7 +9,7 @@
 
 ## AT 2 — Concevoir et développer une application organisée en couches
 
-- [ ]  **CP 5 · Analyser et maquetter** — fait : constat, personas, 5 features, 17 écrans, prototype cliquable
+- [ ]  **CP 5 · Analyser et maquetter** — fait : constat, personas, empathy maps, elevator pitch, impact mapping, arbre fonctionnel, maquette Figma (24 écrans de l'application, 8 de l'inscription, la vitrine), prototype cliquable en ligne
 - [ ]  **CP 6 · Architecture logicielle** — couches présentation / métier / données, stratégie de sécurité, éco-conception → *preuve : schéma + dossier de conception*
 - [ ]  **CP 7 · Base de données relationnelle** — MCD, MPD, droits d'accès, jeux d'essai → *preuve : schémas + scripts SQL*
 - [ ]  **CP 8 · Accès aux données SQL** — requêtes préparées, transactions. Pas de NoSQL : les référents ont validé PostgreSQL seul (9 oct. 2026) → *preuve : code d'accès aux données*
@@ -37,6 +37,6 @@
 ## Points de vigilance
 
 - [ ]  Données de santé : pseudonymisation, chiffrement, données fictives en démo, mention « HDS non implémenté en MVP »
-- [ ]  L'appel à une API d'IA ne compte pas comme composant métier — les règles métier, c'est le moteur de quêtes, les échéances, le partage avec le parent
+- [ ]  L'appel à une API d'IA ne compte pas comme composant métier — les règles métier, ce sont les démarches (étapes, échéances, rappels), les droits de partage, les rôles enfant, adulte et parent
 - [ ]  Projet solo : garder des traces de collaboration (entretiens utilisateurs, retours des référents)
 - [ ]  Écrire les fiches du dossier après chaque feature, pas à la fin

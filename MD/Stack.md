@@ -16,7 +16,7 @@ Principe directeur : **un seul langage (TypeScript) du front au back**, une arch
 | Composants | **Bits UI** (sans style imposé) + **CSS à variables** | Accessibilité gérée (clavier, lecteur d'écran) ; police, taille et espacement dys réglés en changeant quelques variables | Bibliothèques stylées : leur style va contre la charte (ombres, dégradés) |
 | Données serveur | **TanStack Query** (version Svelte) | Gère le cache, le chargement et les erreurs | Le faire soi-même : beaucoup de code fragile |
 | Formulaires | **Zod** + formulaires Svelte classiques | Mêmes règles de validation au front et au back | Bibliothèque de formulaires dédiée : inutile ici |
-| Carte | **MapLibre + OpenStreetMap** | Gratuit, sans clé, compatible avec le prototype | Google Maps : payant, question RGPD |
+| Carte | **MapLibre + OpenStreetMap** | Gratuit, sans clé ; rendu vectoriel plus net et plus léger que Leaflet, utilisé dans le prototype | Google Maps : payant, question RGPD. Leaflet : suffisant pour le prototype, moins souple pour styler la carte |
 
 ---
 
@@ -82,7 +82,7 @@ Principe directeur : **un seul langage (TypeScript) du front au back**, une arch
 | Drizzle | Requêtes et migrations |
 | Adminer | Voir et modifier la base |
 | Zod | Validation partagée |
-| Docker Compose | Lancer PostgreSQL et Adminer |
+| Docker Compose | Lancer PostgreSQL, Adminer et MinIO |
 | Git + GitHub | Versionner le code, suivre le board |
 | pnpm (workspaces) | Paquets et organisation `app/`, `api/`, `shared/` |
 | Bits UI | Composants accessibles |

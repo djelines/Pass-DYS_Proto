@@ -1,112 +1,114 @@
 # Toutes les features à coder
 
+Liste alignée sur la maquette (https://djelines.github.io/Pass-DYS_Proto/). La mention *(pas encore dans la maquette)* signale ce qui est prévu mais pas encore maquetté.
+
 ## 0 · Socle
 
-- [ ]  Inscription : compte, e-mail, mot de passe
+- [ ]  Écran d'accueil de l'inscription : Lio se présente, on clique sur « C'est parti »
+- [ ]  Inscription 1/5 : confort de lecture, avec aperçu en direct
+- [ ]  Inscription 2/5 : étape de vie (primaire, collège, lycée, études sup., vie active, parent)
+- [ ]  Inscription 3/5 : difficultés (lire, écrire, compter, parler, s'organiser)
+- [ ]  Inscription 4/5 : points et niveaux, oui ou non
+- [ ]  Inscription 5/5 : création du compte (e-mail, mot de passe)
 - [ ]  Connexion + mot de passe oublié
-- [ ]  Questionnaire d'entrée 1/3 : étape de vie (collège, lycée, études sup., travail, parent)
-- [ ]  Questionnaire d'entrée 2/3 : difficultés (lire, écrire, compter, parler, m'organiser)
-- [ ]  Questionnaire d'entrée 3/3 : confort de lecture
-- [ ]  Profil : identité, étape de vie, casquette de Lio
-- [ ]  Confort de lecture appliqué partout : police dys, taille, espacement, contraste, fond, voix et vitesse
-- [ ]  Rôle parent : compte lié, ce qu'il voit, ce qu'il peut cocher
-- [ ]  Partage et révocation d'accès
-- [ ]  Notifications et rappels (dans l'app + mail)
+- [ ]  Rôles : enfant (primaire, collège, lycée), adulte, parent ; vouvoiement pour le parent
+- [ ]  Confort de lecture appliqué partout : police (Atkinson, Figtree, OpenDyslexic), taille, espacement, contraste, thème clair ou sombre, guide de lecture, animations réduites, voix et vitesse
+- [ ]  Réglages rapides par âge : primaire, collège et lycée, adulte
+- [ ]  Son coupé par défaut, aucune lecture automatique
+- [ ]  Réglages en dix catégories, avec recherche
+- [ ]  Rappels dans l'application et par e-mail
 
-## 1 · Carte de besoins
+## 1 · Démarches — le cœur
+
+- [ ]  Catalogue de modèles : aménagement d'examens, PAP, PPS, dossier MDPH, RQTH, aménagement de poste, démarche libre
+- [ ]  Modèles proposés selon l'étape de vie *(pas encore dans la maquette : tous les modèles sont proposés)*
+- [ ]  Création d'une démarche à partir d'un modèle : étapes, documents attendus, échéances
+- [ ]  Tableau en quatre colonnes : à faire, en cours, en attente d'une réponse, fait
+- [ ]  Étape : titre, description, échéance, liste à cocher, étiquettes, personnes assignées
+- [ ]  Déplacer une étape d'une colonne à l'autre, avec annulation
+- [ ]  Membres d'une démarche et droits (voir ou modifier)
+- [ ]  Source officielle et lieu affichés pour chaque démarche
+- [ ]  Calendrier des rendez-vous, ajout d'un rendez-vous
+- [ ]  Import d'un agenda (.ics)
+- [ ]  Prochaine étape et progression affichées à l'accueil
+- [ ]  Rattacher un document du coffre à une étape *(pas encore dans la maquette)*
+
+## 2 · Carte de besoins
 
 - [ ]  Besoins proposés selon l'étape de vie
-- [ ]  Activer / désactiver chaque besoin
+- [ ]  Activer ou désactiver chaque besoin
 - [ ]  Écrire un besoin personnalisé
-- [ ]  Aperçu de la carte (sans diagnostic affiché)
+- [ ]  Aperçu de la carte, sans diagnostic affiché
+- [ ]  Carte de l'enfant pour un compte parent
+- [ ]  Montrer la carte en plein écran
 - [ ]  Partage par QR code
-- [ ]  Partage par lien privé à durée limitée
+- [ ]  Partage par lien privé daté, désactivable
 - [ ]  Export PDF imprimable
 
-## 2 · Carte des ressources dys
+## 3 · Coffre
 
-- [ ]  Carte avec géolocalisation et rayon
-- [ ]  Filtres par catégorie : santé, bibliothèques adaptées, associations, ULIS, services handicap, centres de bilan adultes
-- [ ]  Fiche d'un lieu : nom, adresse, distance, itinéraire
-- [ ]  Source affichée pour chaque lieu (data.gouv, Bibliothèques Sonores, FFDys, communauté)
-- [ ]  Import et curation des jeux de données ouverts
-- [ ]  Proposer un lieu (contribution)
-- [ ]  Modération des contributions
-
-## 3 · Préparateur d'entretien et annuaire
-
-- [ ]  Annuaire de spécialistes depuis l'Annuaire Santé (CNAM)
-- [ ]  Filtres par spécialité et par distance
-- [ ]  Fiche praticien + lien sortant vers sa page de prise de rendez-vous
-- [ ]  Scénarios d'entraînement : service handicap, bilan orthophonique, entretien d'embauche, RQTH
-- [ ]  Jeu de rôle à l'oral avec Lio (questions probables)
-- [ ]  Retour après chaque réponse : ce qui va, ce qu'on peut dire autrement
-- [ ]  Préparer un rendez-vous précis (depuis une fiche praticien)
-
-## 4 · Assistant démarches — le cœur
-
-- [ ]  Catalogue des démarches : PAP, PPS, MDPH, aménagement d'examens, RQTH, aménagement de poste
-- [ ]  Démarches proposées selon l'étape de vie
-- [ ]  Découpage d'une démarche en étapes, avec documents à fournir
-- [ ]  Échéances et rappels paramétrables
-- [ ]  Progression d'une démarche (étape en cours, suivante)
-- [ ]  Liste de tâches partagée avec le parent
-- [ ]  Vue kanban : à faire, en cours, en attente, fait
-- [ ]  Attribution d'une tâche (moi / le parent)
-- [ ]  Sources officielles citées à chaque étape
-- [ ]  Rédacteur de mails : je dicte en mes mots, Lio rédige
-- [ ]  Choix du destinataire et du ton (professeur, employeur, administration)
-- [ ]  Copier / envoyer / écouter le mail
-
-## 5 · Coffre documentaire
-
-- [ ]  Ajouter un document (fichier ou photo)
-- [ ]  Catégories : bilans, MDPH, PAP/PPS, fac, RQTH
-- [ ]  Recherche et filtres
-- [ ]  Document rattaché à une démarche
-- [ ]  Partage d'un document avec le parent, et retrait du partage
-- [ ]  Téléchargement et suppression
-- [ ]  Chiffrement au repos + données fictives en démo
+- [ ]  Dossiers : Fac, Bilans, MDPH, PAP et PPS, RQTH
+- [ ]  Ajouter un document (photo ou fichier)
+- [ ]  Recherche et filtres : tous, partagés, à renouveler (plus d'un an)
+- [ ]  Aperçu, téléchargement et suppression
+- [ ]  Partage document par document, et retrait du partage
+- [ ]  Chiffrement au repos (AES-256-GCM) + données fictives en démo
 - [ ]  Mention « HDS non implémenté en MVP »
 
-## 6 · Lio, le compagnon
+## 4 · Autour de moi
 
-- [ ]  Avatar unique + voix, casquette selon le mode
-- [ ]  Brique commune : reconnaissance vocale → LLM → synthèse vocale
-- [ ]  Prompt système par mode, selon le profil
-- [ ]  Mode dyslexie : scanner un document, lire à voix haute, expliquer un mot, résumer
-- [ ]  Mode dyscalculie : décomposer un calcul étape par étape, répéter plus lentement
-- [ ]  Mode dysphasie : je dis mon idée, Lio la reformule à l'oral
-- [ ]  Mode dyspraxie : découper une tâche du quotidien en étapes, répéter une étape
-- [ ]  Mode dysgraphie : dictée corrigée (syntaxe et structure)
-- [ ]  Mode entraînement : jeu de rôle (voir feature 3)
-- [ ]  Faire mes devoirs : Lio explique la consigne pas à pas, sans faire le devoir à la place
-- [ ]  Historique des échanges
-- [ ]  Garde-fous : clé d'API côté serveur, aucune donnée de santé envoyée au modèle
+- [ ]  Une seule liste de lieux, vue en carte ou en annuaire
+- [ ]  Carte avec géolocalisation et distance
+- [ ]  Familles : soignants, bilans, études (services handicap, ULIS), lecture, associations
+- [ ]  Filtres : ouvert maintenant, nouveaux patients, secteur 1, tiers payant
+- [ ]  Fiche d'un lieu : adresse, distance, horaires, services, appeler, itinéraire
+- [ ]  Lien sortant vers la prise de rendez-vous du praticien *(pas encore dans la maquette)*
+- [ ]  Import et curation des données ouvertes (Annuaire Santé, data.gouv.fr, Bibliothèques Sonores)
+- [ ]  Source affichée pour chaque lieu *(pas encore dans la maquette)*
 
-## 7 · Transverse
+## 5 · Lio, le compagnon
 
-- [ ]  Accessibilité RGAA : contrastes, navigation au clavier, lecteur d'écran
-- [ ]  Sécurité : authentification, validation des entrées, droits d'accès, requêtes préparées
-- [ ]  RGPD : consentement, export et suppression de mes données
-- [ ]  Gamification légère : XP, niveaux, série de jours, badges
-- [ ]  Tableau de bord d'accueil : quête du jour, rendez-vous, tâches, lieux proches
-- [ ]  Recherche globale
-- [ ]  Responsive mobile
+- [ ]  Demander à Lio : comprendre une demande et ouvrir le bon outil
+- [ ]  Historique des discussions (Demander à Lio et Faire mes devoirs seulement)
+- [ ]  Brique commune : dictée → modèle de langage → synthèse vocale
+- [ ]  Une consigne par outil, la même pour tous les profils
+- [ ]  Écrire un mail : destinataire, objectif, idée, ton ; copier, envoyer, écouter
+- [ ]  Faire mes devoirs : expliquer la consigne pas à pas, sans faire le devoir à la place
+- [ ]  Lire : photo, fichier ou texte collé ; lire à voix haute, simplifier, expliquer un mot, résumer
+- [ ]  Écrire : dictée corrigée, chaque faute expliquée
+- [ ]  Calculer : extraire le calcul, le faire faire au serveur, l'expliquer pas à pas
+- [ ]  Organiser : découper une tâche en étapes à cocher
+- [ ]  Reformuler : remettre une idée orale au propre, version longue et courte
+- [ ]  S'entraîner : jeu de rôle (service handicap, orthophoniste, entretien d'embauche, RQTH) et conseil après chaque réponse
+- [ ]  Pas d'accès aux outils pour le compte parent
+- [ ]  Garde-fous : clé d'API côté serveur, limite de questions par jour, aucune donnée de santé envoyée au modèle
 
-## 8 · Boutique dys
+## 6 · Boutique dys
 
-- [ ]  Catalogue de matériel en six rayons : lire, écrire, compter, s'organiser, se concentrer, ordinateur et téléphone
+- [ ]  Catalogue en six rayons : lire, écrire, compter, s'organiser, se concentrer, ordinateur et téléphone
 - [ ]  Recherche dans le catalogue
 - [ ]  Filtres (type de dys, prix) et tri (pertinence, prix)
 - [ ]  Fiche produit : description, fourchette de prix, liens vers les marchands
 - [ ]  « Ma liste » : garder des produits de côté
-- [ ]  Aucune vente dans l'application : uniquement des liens sortants
-- [ ]  Accès réservé aux comptes parent et adulte (masquée pour les comptes enfant)
+- [ ]  Aucune vente : uniquement des liens sortants
+- [ ]  Réservée aux comptes parent et adulte
 
-## 9 · Parcours à démontrer au jury
+## 7 · Partage, points et transverse
 
-- [ ]  Léa, 14 ans : PAP et bibliothèque adaptée
-- [ ]  Adam, 20 ans : aménagement d'examens à la fac
-- [ ]  Sofia, 27 ans : RQTH et mail à l'employeur
-- [ ]  Amadou, parent : suivi MDPH et coffre partagé
+- [ ]  Partager son espace avec un parent, un professeur, un soignant ou un autre invité
+- [ ]  Révoquer un accès
+- [ ]  Journal des accès
+- [ ]  Points et niveaux, désactivables
+- [ ]  Accueil : bonjour, niveau, résumé de la semaine, prochaine étape, les huit outils
+- [ ]  Accessibilité RGAA : contrastes, navigation au clavier, lecteur d'écran, déclaration d'accessibilité
+- [ ]  Sécurité : authentification, validation des entrées, droits d'accès, requêtes préparées
+- [ ]  RGPD : bandeau cookies, consentement, export et suppression de mes données
+- [ ]  Pages légales : mentions, CGU, CGV, confidentialité, éco-conception
+- [ ]  Responsive : ordinateur, tablette, téléphone
+
+## 8 · Parcours à démontrer au jury
+
+- [ ]  Lucas, 14 ans : PAP, Lio qui lit, bibliothèque avec livres audio
+- [ ]  Manon, 20 ans : aménagement d'examens à la fac et préparation du rendez-vous
+- [ ]  Camille, 27 ans : RQTH et mail à l'employeur
+- [ ]  Julien, parent : suivi du PAP et du dossier MDPH, coffre partagé

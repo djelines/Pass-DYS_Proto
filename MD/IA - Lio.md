@@ -1,6 +1,10 @@
-# IA : les missions de Lio
+# IA : Lio
 
 D'après le prototype en ligne (https://djelines.github.io/Pass-DYS_Proto/).
+
+## Le principe
+
+Même personnage, même voix, même personnalité pour tout le monde. Lio ne change pas de « mode » selon le profil dys : il a 15 missions, rattachées aux écrans de l'application (« Demander à Lio » et les huit outils). Ce qui change d'une mission à l'autre, c'est la consigne envoyée au modèle, les exemples et les fiches officielles, pas le profil de la personne.
 
 ## Les missions
 
@@ -21,6 +25,19 @@ D'après le prototype en ligne (https://djelines.github.io/Pass-DYS_Proto/).
 | 13 | Répondre sur les démarches | Demander à Lio, Démarches | répond à partir des fiches officielles et cite la source |
 | 14 | Dicter | tous les micros | transforme la voix en texte |
 | 15 | Lire à voix haute | tous les « Écouter » | lit avec une voix naturelle |
+
+## Les missions les plus utiles selon le profil
+
+Tout le monde a accès à tout. Ce tableau sert à expliquer au jury pourquoi chaque outil existe.
+
+| Profil | Missions | Exemple |
+|---|---|---|
+| Dyslexie | Lire une photo (2), Résumer (3), Simplifier (4), Expliquer un mot (5), Lire à voix haute (15) | Lucas photographie un chapitre d'histoire, Lio le lit et le résume |
+| Dyscalculie | Lire une photo (2), Expliquer un calcul (10) | Une facture photographiée : Lio extrait le calcul, le serveur le fait, Lio l'explique étape par étape ; « recommence plus lentement », « donne-moi juste le total » |
+| Dysphasie | Dicter (14), Reformuler (7) | Une idée dite en vrac, remise au propre en version longue et courte, avant d'appeler ou d'aller à un rendez-vous |
+| Dyspraxie | Découper en étapes (9) | « Comment je fais pour préparer ma rentrée ? » devient une liste d'étapes à cocher |
+| Dysgraphie | Dicter (14), Corriger (6), Rédiger un mail (8) | Camille dicte son mail à son employeur, Lio le corrige et explique chaque faute |
+| Tous | Guider un devoir (11), Jeu de rôle (12), Répondre sur les démarches (13) | Lio explique la consigne sans faire le devoir ; Manon s'entraîne pour le service handicap |
 
 ## Quelle IA et pourquoi
 
@@ -69,7 +86,7 @@ Exemple : 1 000 utilisateurs qui posent 10 questions par jour, cela fait environ
 
 Pour garder la maîtrise des coûts :
 
-- **Voix du téléphone par défaut**, gratuite ; Voxtral réservé à la version payante.
+- **Voix du téléphone par défaut**, gratuite ; Voxtral réservé à une éventuelle version payante (modèle économique pas encore tranché, voir le BRIEF).
 - **Une limite de questions par jour et par utilisateur** (@nestjs/throttler, déjà prévu dans la stack).
 - **Un cache des réponses communes** (« c'est quoi un PAP ») si les coûts le justifient.
 - **Pour le jury** : l'offre gratuite de Mistral (Experiment) suffit, mais Mistral peut utiliser les requêtes pour entraîner ses modèles. Ça va avec des données fictives, pas avec de vrais utilisateurs.
