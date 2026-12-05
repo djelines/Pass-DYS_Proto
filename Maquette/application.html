@@ -5935,7 +5935,7 @@ function chAnswer(q) {
   if (/rendez-vous|rdv|oral|entretien|médecin|medecin/.test(v)) return [tv('Bonne idée de te préparer. Je joue la personne que tu vas voir et je te pose ses questions. Tu réponds à voix haute, et je te donne un conseil après chaque réponse.', 'Bonne idée de vous préparer. Je joue la personne que vous allez voir et je vous pose ses questions. Vous répondez à voix haute, et je vous donne un conseil après chaque réponse.'), 'entrainer'];
   if (/calcul|combien|prix|euro|€|%|rembours/.test(v)) return [tv('Donne-moi le calcul. Je le découpe en petites étapes, avec un dessin pour comprendre.', 'Donnez-moi le calcul. Je le découpe en petites étapes, avec un dessin pour comprendre.'), 'calculer'];
   if (/organis|planning|ranger|sac|oublie|liste/.test(v)) return [tv('Je découpe ta tâche en petites étapes, et tu les coches une par une.', 'Je découpe votre tâche en petites étapes, et vous les cochez une par une.'), 'organiser'];
-  if (/mdph|dossier|aménagement|amenagement|tiers temps|pap|rqth/.test(v)) return [tv('Pour ce dossier, il faut souvent : un certificat médical récent, le formulaire rempli, et tes derniers bilans. Je peux créer la démarche avec les étapes et les dates.', 'Pour ce dossier, il faut souvent : un certificat médical récent, le formulaire rempli, et les derniers bilans. Je peux créer la démarche avec les étapes et les dates.'), 'demarches'];
+  if (/mdph|dossier|aménagement|amenagement|tiers temps|pap|pps|rqth/.test(v)) return [tv('Pour ce dossier, il faut souvent : un certificat médical récent, le formulaire rempli, et tes derniers bilans. Je peux créer la démarche avec les étapes et les dates.', 'Pour ce dossier, il faut souvent : un certificat médical récent, le formulaire rempli, et les derniers bilans. Je peux créer la démarche avec les étapes et les dates.'), 'demarches'];
   if (/document|bilan|certificat|ranger mes/.test(v)) return [tv('Tes documents sont dans ton coffre. Je peux t’y emmener.', 'Vos documents sont dans votre coffre. Je peux vous y emmener.'), 'coffre'];
   if (/ortho|soignant|bibliothèque|bibliotheque|près|pres|autour/.test(v)) return [tv('Je peux te montrer les soignants et les lieux utiles autour de toi.', 'Je peux vous montrer les soignants et les lieux utiles autour de vous.'), 'lieux'];
   return [tv('Je n’ai pas tout compris. Tu peux le dire autrement, ou choisir ce que tu veux faire :', 'Je n’ai pas tout compris. Vous pouvez le dire autrement, ou choisir ce que vous souhaitez faire :'), null];
@@ -6247,6 +6247,12 @@ const CATALOG = {
     ['Rassembler les bilans', 'Bilans récents : orthophonie, psychomotricité ou neuropsychologie.', ['Bilan orthophonique']],
     ['Voir le médecin scolaire', 'Il lit les bilans et donne son avis.', ['Bilans']],
     ['Relire le plan', tv('L’établissement rédige le plan avec les professeurs. Tu peux proposer des ajouts.', 'L’établissement rédige le plan avec les professeurs. Vous pouvez proposer des ajouts.'), []]] },
+  pps: { name: 'Projet personnalisé de scolarisation', tag: 'École', color: PAL.vio, src: 'monparcourshandicap.gouv.fr', place: 'MDPH du Val-d’Oise, Cergy', steps: [
+    ['Réunir l’équipe éducative', tv('L’école remplit avec toi le GEVA-Sco, qui décrit tes besoins en classe.', 'L’école remplit avec vous le GEVA-Sco, qui décrit les besoins en classe.'), ['GEVA-Sco']],
+    ['Remplir le formulaire MDPH', tv('Cerfa 15692, partie scolarité. Tu peux dicter le projet de vie à Lio.', 'Cerfa 15692, partie scolarité. Vous pouvez dicter le projet de vie à Lio.'), ['Cerfa 15692']],
+    ['Faire remplir le certificat médical', 'Cerfa 15695, daté de moins d’un an.', ['Cerfa 15695', 'Bilans récents']],
+    ['Attendre la décision', tv('La MDPH décide du projet et des aides. Compte plusieurs mois. Range la notification dans ton coffre.', 'La MDPH décide du projet et des aides. Comptez plusieurs mois. Rangez la notification dans votre coffre.'), ['Notification MDPH']],
+    ['Faire le point chaque année', 'L’enseignant référent réunit l’équipe de suivi pour ajuster le projet.', []]] },
   mdph: { name: 'Dossier MDPH', tag: 'MDPH', color: PAL.encre, src: 'monparcourshandicap.gouv.fr', place: 'MDPH du Val-d’Oise, Cergy', steps: [
     ['Vérifier la fin des droits', tv('Regarde la date sur la dernière notification. On renouvelle six mois avant.', 'Regardez la date sur la dernière notification. On renouvelle six mois avant.'), ['Dernière notification']],
     ['Remplir le formulaire', tv('Formulaire Cerfa 15692. Tu peux dicter le projet de vie à Lio.', 'Formulaire Cerfa 15692. Vous pouvez dicter le projet de vie à Lio.'), ['Cerfa 15692']],
@@ -6960,7 +6966,7 @@ document.addEventListener('submit', (e) => {
 });
 
 /* ---------- nouvelle démarche */
-const NB_IC = { examens: 'school', pap: 'book', mdph: 'file', rqth: 'card', poste: 'hands', autre: 'plus' };
+const NB_IC = { examens: 'school', pap: 'book', pps: 'users', mdph: 'file', rqth: 'card', poste: 'hands', autre: 'plus' };
 ACT.newBoard = (el) => {
   const pre = (el && el.dataset.type) || 'examens';
   const o = modal(`${mHeadD('Nouvelle démarche', tv('Choisis un modèle. Lio prépare les étapes, tu pourras tout modifier.', 'Choisissez un modèle. Lio prépare les étapes, vous pourrez tout modifier.'))}
