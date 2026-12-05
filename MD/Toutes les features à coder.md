@@ -97,7 +97,6 @@ Liste alignée sur la maquette (https://djelines.github.io/Pass-DYS_Proto/). La 
 
 - [ ]  Partager son espace avec un parent, un professeur, un soignant ou un autre invité
 - [ ]  Révoquer un accès
-- [ ]  Journal des accès
 - [ ]  Points et niveaux, désactivables
 - [ ]  Accueil : bonjour, niveau, résumé de la semaine, prochaine étape, les huit outils
 - [ ]  Accessibilité RGAA : contrastes, navigation au clavier, lecteur d'écran, déclaration d'accessibilité

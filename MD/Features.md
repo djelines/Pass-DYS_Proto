@@ -44,7 +44,7 @@ Navigation : sur ordinateur, onglets Accueil, Démarches, Outils, Coffre, Autour
 
 **À l'écran.** Une colonne de dossiers (Fac, Bilans, MDPH, PAP et PPS, RQTH) et un tableau des documents. L'ajout par photo ou par fichier, une recherche, et trois filtres : tous, partagés, à renouveler (document de plus d'un an). Pour chaque document, on voit qui y a accès et on peut retirer le partage.
 
-**Pourquoi ça compte.** Les documents sont chiffrés, et un journal des accès garde la trace de qui a consulté quoi. Sur des données de santé, c'est la base.
+**Pourquoi ça compte.** Les documents sont chiffrés, et chacun reste privé tant que la personne ne le partage pas. Sur des données de santé, c'est la base.
 
 ---
 
@@ -105,7 +105,7 @@ Navigation : sur ordinateur, onglets Accueil, Démarches, Outils, Coffre, Autour
 
 **L'accueil.** Bonjour, niveau, un résumé court de la semaine, la prochaine étape à faire, et les huit outils.
 
-**Le partage.** La personne choisit qui voit quoi : parent, professeur, soignant ou autre invité. Elle peut tout révoquer, et le journal des accès montre qui a consulté quoi.
+**Le partage.** La personne choisit qui voit quoi : parent, professeur, soignant ou autre invité. Elle peut tout révoquer à tout moment.
 
 **Le compte parent.** Vouvoiement, carte de besoins de l'enfant, suivi des démarches et du coffre partagé. Pas d'accès aux outils de Lio, qui sont ceux de l'enfant.
 
