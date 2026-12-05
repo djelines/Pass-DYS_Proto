@@ -4166,7 +4166,7 @@ let voiceRate = 0.92;
 /* renvoie l'énoncé lu (pour suivre la fin de la lecture), ou null si rien n'est lu */
 function speak(text) {
   if (!SET.sound) { toast(tv('Le son est coupé. Réactive-le avec le bouton en haut.', 'Le son est coupé. Réactivez-le avec le bouton en haut.')); return null; }
-  if (!('speechSynthesis' in window)) { toast('La lecture à voix haute n’est pas disponible ici'); return null; }
+  if (!('speechSynthesis' in window)) { toast(tv('Ton navigateur ne sait pas lire à voix haute. Essaie avec Chrome, Edge ou Safari.', 'Votre navigateur ne sait pas lire à voix haute. Essayez avec Chrome, Edge ou Safari.')); return null; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'fr-FR';
