@@ -8,7 +8,7 @@
 
 On parle français, sans emoji nulle part : ni dans les documents, ni dans l'interface. Le nom du projet est **Pass'Dys** (Dys'Pass et Passerelle sont d'anciens noms).
 
-Les personas sont ceux de l'Analyse Agile : **Lucas** (14 ans, collégien), **Manon** (20 ans, étudiante), **Camille** (27 ans, salariée) et **Julien** (45 ans, parent). Les comptes de démonstration de la maquette s'appellent encore Léa, Adam, Sofia et Amadou.
+Les personas sont ceux de l'Analyse Agile : **Lucas** (14 ans, collégien), **Manon** (20 ans, étudiante), **Camille** (27 ans, salariée) et **Julien** (45 ans, parent). Ce sont aussi les quatre comptes de démonstration de la maquette : Lucas Diallo, Manon Charfi (compte par défaut, parents Samir et Nadia Charfi), Camille Martin, et Julien Diallo, parent de Lucas.
 
 ---
 
