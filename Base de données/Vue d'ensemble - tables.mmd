@@ -1,0 +1,254 @@
+---
+title: Pass'Dys - Toute la base de données
+---
+erDiagram
+  direction LR
+  %% Utilisateur
+  utilisateur {
+    int id PK
+    varchar prenom
+    varchar email UK
+    varchar mot_de_passe "haché"
+    varchar etape_vie "primaire, college, lycee, etudes_sup, vie_active, parent"
+    varchar prenom_enfant "si parent"
+    boolean points_actives
+    int points
+    int niveau
+    timestamp cree_le
+  }
+  %% Utilisateur
+  reglages {
+    int id PK
+    int utilisateur_id FK
+    varchar police "atkinson, figtree, opendyslexic"
+    varchar taille_texte "normal, grand, tres_grand"
+    varchar espacement "normal, aere, tres_aere"
+    boolean contraste
+    varchar theme "clair, sombre, auto"
+    boolean son
+    varchar vitesse_voix "lente, normale, rapide"
+    varchar guide_lecture "aucun, regle, masque"
+    boolean liens_soulignes
+    boolean grand_curseur
+    boolean animations_reduites
+    boolean rappels_appli
+    boolean rappels_mail
+  }
+  %% Utilisateur
+  difficulte {
+    int id PK
+    varchar nom "lire, ecrire, compter, parler, organiser"
+  }
+  %% Utilisateur
+  utilisateur_difficulte {
+    int utilisateur_id PK, FK
+    int difficulte_id PK, FK
+  }
+  %% Utilisateur
+  partage_espace {
+    int id PK
+    int utilisateur_id FK "qui partage"
+    int invite_id FK "facultatif, rempli quand l'invité a un compte"
+    varchar email "de la personne invitée"
+    varchar role "parent, professeur, soignant, autre"
+    boolean voit_demarches
+    boolean voit_rendez_vous
+    boolean voit_carte
+    boolean voit_documents
+    varchar jeton UK "lien passdys.fr/p/..."
+    timestamp expire_le "le lien marche 7 jours"
+  }
+  %% Démarches
+  demarche {
+    int id PK
+    int utilisateur_id FK "créateur"
+    varchar nom
+    varchar modele "examens, pap, pps, mdph, rqth, poste, autre"
+  }
+  %% Démarches
+  colonne {
+    int id PK
+    int demarche_id FK
+    varchar nom "À faire, En cours, En attente, Fait"
+    int position
+    boolean terminee "vrai pour Fait"
+  }
+  %% Démarches
+  etape {
+    int id PK
+    int colonne_id FK
+    varchar titre
+    text description
+    date echeance
+    int position
+  }
+  %% Démarches
+  element_liste {
+    int id PK
+    int etape_id FK
+    varchar texte
+    boolean fait
+  }
+  %% Démarches
+  etiquette {
+    int id PK
+    int demarche_id FK
+    varchar nom "Documents, Rendez-vous, Urgent..."
+    varchar couleur
+  }
+  %% Démarches
+  etape_etiquette {
+    int etape_id PK, FK
+    int etiquette_id PK, FK
+  }
+  %% Démarches
+  membre_demarche {
+    int demarche_id PK, FK
+    int utilisateur_id PK, FK
+    varchar droit "modifier, voir"
+  }
+  %% Démarches
+  etape_utilisateur {
+    int etape_id PK, FK
+    int utilisateur_id PK, FK
+  }
+  %% Démarches
+  rendez_vous {
+    int id PK
+    int utilisateur_id FK
+    int demarche_id FK "facultatif"
+    varchar titre
+    date jour
+    time heure
+    varchar lieu
+  }
+  %% Coffre
+  dossier {
+    int id PK
+    int utilisateur_id FK
+    varchar nom "Fac, Bilans, MDPH, PAP et PPS, RQTH..."
+    varchar couleur
+  }
+  %% Coffre
+  document {
+    int id PK
+    int dossier_id FK
+    varchar nom
+    varchar type "pdf, image, texte"
+    int taille_ko
+    varchar chemin_fichier "où le fichier est stocké"
+    timestamp ajoute_le "à renouveler après 1 an"
+  }
+  %% Coffre
+  document_partage {
+    int document_id PK, FK
+    int utilisateur_id PK, FK "personne qui peut le voir"
+  }
+  %% Carte de besoins
+  carte_besoins {
+    int id PK
+    int utilisateur_id FK, UK
+    varchar situation "primaire, college, lycee, etudes_sup, vie_active, parent"
+    varchar etablissement "facultatif"
+  }
+  %% Carte de besoins
+  besoin {
+    int id PK
+    int carte_id FK
+    varchar texte "ex. Du temps en plus aux examens"
+    boolean affiche "visible sur la carte ou non"
+  }
+  %% Carte de besoins
+  lien_carte {
+    int id PK
+    int carte_id FK
+    varchar jeton UK "passdys.fr/c/..."
+    timestamp expire_le "24 h, 7 jours ou 30 jours"
+    boolean actif "faux après Arrêter"
+  }
+  %% Lieux et annuaire
+  lieu_garde {
+    int utilisateur_id PK, FK
+    varchar source PK "annuaire_sante, google"
+    varchar id_externe PK "identifiant du lieu chez la source"
+  }
+  %% Boutique
+  article {
+    int id PK
+    varchar rayon "lire, ecrire, compter, organiser, calme, appli"
+    varchar titre
+    text description
+    text points_forts "un par ligne"
+    varchar photo "facultatif"
+    varchar credit_photo "facultatif, auteur et licence"
+    date prix_releve_le
+  }
+  %% Boutique
+  article_dys {
+    int article_id PK, FK
+    varchar dys PK "dyslexie, dysorthographie, dysgraphie, dyspraxie, dyscalculie"
+  }
+  %% Boutique
+  offre {
+    int id PK
+    int article_id FK
+    varchar marchand "ex. Hop'Toys"
+    decimal prix "0 si gratuit"
+    varchar lien
+    varchar detail "ex. Lot de 10"
+  }
+  %% Boutique
+  liste_article {
+    int utilisateur_id PK, FK
+    int article_id PK, FK
+  }
+  %% Outils de Lio
+  discussion {
+    int id PK
+    int utilisateur_id FK
+    varchar outil "chat, devoirs"
+    varchar matiere "pour les devoirs, ex. Maths"
+    timestamp cree_le
+  }
+  %% Outils de Lio
+  message {
+    int id PK
+    int discussion_id FK
+    varchar auteur "moi, lio"
+    text texte
+    varchar type "facultatif : consigne, simple, etape, indice, fin"
+    varchar outil_propose "facultatif : lire, calculer, ecrire..."
+  }
+
+  utilisateur ||--|| reglages : ""
+  utilisateur ||--o{ utilisateur_difficulte : ""
+  difficulte ||--o{ utilisateur_difficulte : ""
+  utilisateur ||--o{ partage_espace : ""
+  utilisateur |o--o{ partage_espace : ""
+  utilisateur ||--o{ demarche : ""
+  demarche ||--|{ colonne : ""
+  colonne ||--o{ etape : ""
+  etape ||--o{ element_liste : ""
+  demarche ||--o{ etiquette : ""
+  etape ||--o{ etape_etiquette : ""
+  etiquette ||--o{ etape_etiquette : ""
+  demarche ||--o{ membre_demarche : ""
+  utilisateur ||--o{ membre_demarche : ""
+  etape ||--o{ etape_utilisateur : ""
+  utilisateur ||--o{ etape_utilisateur : ""
+  utilisateur ||--o{ rendez_vous : ""
+  demarche |o--o{ rendez_vous : ""
+  utilisateur ||--o{ dossier : ""
+  dossier ||--o{ document : ""
+  document ||--o{ document_partage : ""
+  utilisateur ||--o{ document_partage : ""
+  utilisateur ||--o| carte_besoins : ""
+  carte_besoins ||--o{ besoin : ""
+  carte_besoins ||--o{ lien_carte : ""
+  utilisateur ||--o{ lieu_garde : ""
+  article ||--o{ article_dys : ""
+  article ||--|{ offre : ""
+  utilisateur ||--o{ liste_article : ""
+  article ||--o{ liste_article : ""
+  utilisateur ||--o{ discussion : ""
+  discussion ||--|{ message : ""

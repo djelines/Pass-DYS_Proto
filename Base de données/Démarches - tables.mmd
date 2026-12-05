@@ -1,0 +1,76 @@
+---
+title: Pass'Dys - Tables des démarches
+---
+erDiagram
+  demarche {
+    int id PK
+    int utilisateur_id FK "créateur"
+    varchar nom
+    varchar modele "examens, pap, pps, mdph, rqth, poste, autre"
+  }
+  colonne {
+    int id PK
+    int demarche_id FK
+    varchar nom "À faire, En cours, En attente, Fait"
+    int position
+    boolean terminee "vrai pour Fait"
+  }
+  etape {
+    int id PK
+    int colonne_id FK
+    varchar titre
+    text description
+    date echeance
+    int position
+  }
+  element_liste {
+    int id PK
+    int etape_id FK
+    varchar texte
+    boolean fait
+  }
+  etiquette {
+    int id PK
+    int demarche_id FK
+    varchar nom "Documents, Rendez-vous, Urgent..."
+    varchar couleur
+  }
+  etape_etiquette {
+    int etape_id PK, FK
+    int etiquette_id PK, FK
+  }
+  membre_demarche {
+    int demarche_id PK, FK
+    int utilisateur_id PK, FK
+    varchar droit "modifier, voir"
+  }
+  etape_utilisateur {
+    int etape_id PK, FK
+    int utilisateur_id PK, FK
+  }
+  rendez_vous {
+    int id PK
+    int utilisateur_id FK
+    int demarche_id FK "facultatif"
+    varchar titre
+    date jour
+    time heure
+    varchar lieu
+  }
+  utilisateur {
+    int id PK
+  }
+
+  utilisateur ||--o{ demarche : ""
+  demarche ||--|{ colonne : ""
+  colonne ||--o{ etape : ""
+  etape ||--o{ element_liste : ""
+  demarche ||--o{ etiquette : ""
+  etape ||--o{ etape_etiquette : ""
+  etiquette ||--o{ etape_etiquette : ""
+  demarche ||--o{ membre_demarche : ""
+  utilisateur ||--o{ membre_demarche : ""
+  etape ||--o{ etape_utilisateur : ""
+  utilisateur ||--o{ etape_utilisateur : ""
+  utilisateur ||--o{ rendez_vous : ""
+  demarche |o--o{ rendez_vous : ""

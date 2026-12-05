@@ -1,0 +1,60 @@
+---
+title: Pass'Dys - Tables utilisateur
+---
+erDiagram
+  utilisateur {
+    int id PK
+    varchar prenom
+    varchar email UK
+    varchar mot_de_passe "haché"
+    varchar etape_vie "primaire, college, lycee, etudes_sup, vie_active, parent"
+    varchar prenom_enfant "si parent"
+    boolean points_actives
+    int points
+    int niveau
+    timestamp cree_le
+  }
+  reglages {
+    int id PK
+    int utilisateur_id FK
+    varchar police "atkinson, figtree, opendyslexic"
+    varchar taille_texte "normal, grand, tres_grand"
+    varchar espacement "normal, aere, tres_aere"
+    boolean contraste
+    varchar theme "clair, sombre, auto"
+    boolean son
+    varchar vitesse_voix "lente, normale, rapide"
+    varchar guide_lecture "aucun, regle, masque"
+    boolean liens_soulignes
+    boolean grand_curseur
+    boolean animations_reduites
+    boolean rappels_appli
+    boolean rappels_mail
+  }
+  difficulte {
+    int id PK
+    varchar nom "lire, ecrire, compter, parler, organiser"
+  }
+  utilisateur_difficulte {
+    int utilisateur_id PK, FK
+    int difficulte_id PK, FK
+  }
+  partage_espace {
+    int id PK
+    int utilisateur_id FK "qui partage"
+    int invite_id FK "facultatif, rempli quand l'invité a un compte"
+    varchar email "de la personne invitée"
+    varchar role "parent, professeur, soignant, autre"
+    boolean voit_demarches
+    boolean voit_rendez_vous
+    boolean voit_carte
+    boolean voit_documents
+    varchar jeton UK "lien passdys.fr/p/..."
+    timestamp expire_le "le lien marche 7 jours"
+  }
+
+  utilisateur ||--|| reglages : ""
+  utilisateur ||--o{ utilisateur_difficulte : ""
+  difficulte ||--o{ utilisateur_difficulte : ""
+  utilisateur ||--o{ partage_espace : ""
+  utilisateur |o--o{ partage_espace : ""

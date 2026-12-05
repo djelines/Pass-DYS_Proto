@@ -1,0 +1,30 @@
+---
+title: Pass'Dys - Tables de la carte de besoins
+---
+erDiagram
+  carte_besoins {
+    int id PK
+    int utilisateur_id FK, UK
+    varchar situation "primaire, college, lycee, etudes_sup, vie_active, parent"
+    varchar etablissement "facultatif"
+  }
+  besoin {
+    int id PK
+    int carte_id FK
+    varchar texte "ex. Du temps en plus aux examens"
+    boolean affiche "visible sur la carte ou non"
+  }
+  lien_carte {
+    int id PK
+    int carte_id FK
+    varchar jeton UK "passdys.fr/c/..."
+    timestamp expire_le "24 h, 7 jours ou 30 jours"
+    boolean actif "faux après Arrêter"
+  }
+  utilisateur {
+    int id PK
+  }
+
+  utilisateur ||--o| carte_besoins : ""
+  carte_besoins ||--o{ besoin : ""
+  carte_besoins ||--o{ lien_carte : ""
