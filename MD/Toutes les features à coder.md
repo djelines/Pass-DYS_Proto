@@ -11,6 +11,7 @@ Liste alignée sur la maquette (https://djelines.github.io/Pass-DYS_Proto/). La 
 - [ ]  Inscription 4/5 : points et niveaux, oui ou non
 - [ ]  Inscription 5/5 : création du compte (e-mail, mot de passe)
 - [ ]  Connexion + mot de passe oublié
+- [ ]  Accord d'un parent avant 15 ans, demandé à l'inscription *(pas encore dans la maquette)*
 - [ ]  Rôles : enfant (primaire, collège, lycée), adulte, parent ; vouvoiement pour le parent
 - [ ]  Confort de lecture appliqué partout : police (Atkinson, Figtree, OpenDyslexic), taille, espacement, contraste, thème clair ou sombre, guide de lecture, animations réduites, voix et vitesse
 - [ ]  Réglages rapides par âge : primaire, collège et lycée, adulte
@@ -52,6 +53,7 @@ Liste alignée sur la maquette (https://djelines.github.io/Pass-DYS_Proto/). La 
 - [ ]  Recherche et filtres : tous, partagés, à renouveler (plus d'un an)
 - [ ]  Aperçu, téléchargement et suppression
 - [ ]  Partage document par document, et retrait du partage
+- [ ]  Accord explicite pour les données de santé, demandé à l'ajout d'un document *(pas encore dans la maquette)*
 - [ ]  Chiffrement au repos (AES-256-GCM) + données fictives en démo
 - [ ]  Mention « HDS non implémenté en MVP »
 
@@ -81,7 +83,8 @@ Liste alignée sur la maquette (https://djelines.github.io/Pass-DYS_Proto/). La 
 - [ ]  Reformuler : remettre une idée orale au propre, version longue et courte
 - [ ]  S'entraîner : jeu de rôle (service handicap, orthophoniste, entretien d'embauche, RQTH) et conseil après chaque réponse
 - [ ]  Pas d'accès aux outils pour le compte parent
-- [ ]  Garde-fous : clé d'API côté serveur, limite de questions par jour, aucune donnée de santé envoyée au modèle
+- [ ]  Garde-fous : clé d'API côté serveur, limite de questions par jour, ni le profil ni le coffre envoyés au modèle (seulement ce que la personne lui donne)
+- [ ]  Dire à l'écran que Lio est une IA, pas seulement dans les CGU *(pas encore dans la maquette)*
 
 ## 6 · Boutique dys
 
@@ -102,6 +105,8 @@ Liste alignée sur la maquette (https://djelines.github.io/Pass-DYS_Proto/). La 
 - [ ]  Accessibilité RGAA : contrastes, navigation au clavier, lecteur d'écran, déclaration d'accessibilité
 - [ ]  Sécurité : authentification, validation des entrées, droits d'accès, requêtes préparées
 - [ ]  RGPD : bandeau cookies, consentement, export et suppression de mes données
+- [ ]  Effacement des comptes sans connexion depuis 3 ans, avec un e-mail avant
+- [ ]  Mesure d'audience anonyme, désactivée par défaut (outil à choisir)
 - [ ]  Pages légales : mentions, CGU, CGV, confidentialité, éco-conception
 - [ ]  Responsive : ordinateur, tablette, téléphone
 

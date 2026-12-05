@@ -34,7 +34,7 @@ Aucune n'est spécifique aux dys.
 
 - Le coffre est codé normalement : API NestJS, fichiers sur un stockage compatible S3 (MinIO en local), chiffrés par l'application en AES-256-GCM.
 - La démonstration utilise des **données fictives** (faux bilans, faux PAP).
-- La mention « hébergement HDS non implémenté en MVP, prérequis identifié pour un passage en production » doit figurer dans le dossier et dans les informations légales de l'application (pas encore dans la maquette).
+- La mention « hébergement HDS non implémenté en MVP, prérequis identifié pour un passage en production » figure dans les informations légales de la maquette (mentions légales, hébergement) et doit figurer dans le dossier.
 - Pour un vrai lancement, les hébergeurs prévus (OVH, Scaleway) proposent des offres certifiées HDS.
 
 ---
