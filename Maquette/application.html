@@ -4706,7 +4706,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="u-rel"><button class="ib" data-act="notifs" aria-label="Rappels" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" class="svg-ic"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg><span class="dot" id="notifDot"></span></button><div class="menu" id="notifMenu" hidden></div></div>
   <div class="u-rel"><button class="me" data-act="menu" aria-haspopup="true" aria-expanded="false" aria-label="Mon compte"><span class="av me-ini">AC</span></button>
     <div class="menu" id="meMenu" hidden>
-      <div class="row me-id"><span class="av me-ini me-ini-lg">MC</span><div class="u-minw-0"><div class="u-fw-600"><span class="who-full">Manon Charfi</span></div><div class="tiny muted me-mail">manon.charfi@mail.fr</div></div></div>
+      <div class="row me-id"><span class="av me-ini me-ini-lg">AC</span><div class="u-minw-0"><div class="u-fw-600"><span class="who-full">Adam Charfi</span></div><div class="tiny muted me-mail">adam.charfi@mail.fr</div></div></div>
       <p class="menu-info xpel"><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" class="svg-ic"><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/></svg>Niveau <span class="xpel-n">3</span></p>
       <div class="menu-sep"></div>
       <div class="me-go" id="meGo" hidden></div>
@@ -4994,10 +4994,10 @@ ACT.theme = () => setSetting('theme', isDark() ? 'light' : 'dark');
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySettings);
 applySettings();
 
-/* profil : celui de l'inscription s'il existe, sinon le compte de démonstration (Manon) */
+/* profil : celui de l'inscription s'il existe, sinon le compte de démonstration (Adam) */
 const PROFIL_ST = store.get('profil', {}) || {};
 const HAS_PROFIL = !!(PROFIL_ST.prenom && String(PROFIL_ST.prenom).trim());
-const PROFIL = { prenom: 'Manon', nom: 'Charfi', email: 'manon.charfi@mail.fr', etape: 'etudes', diff: ['lire', 'ecrire'], ...PROFIL_ST };
+const PROFIL = { prenom: 'Adam', nom: 'Charfi', email: 'adam.charfi@mail.fr', etape: 'etudes', diff: ['lire', 'ecrire'], ...PROFIL_ST };
 if (HAS_PROFIL) { PROFIL.prenom = String(PROFIL_ST.prenom).trim(); PROFIL.nom = PROFIL_ST.nom || ''; PROFIL.email = PROFIL_ST.email || ''; }
 /* initiales : 2 lettres pour un prénom composé (ou prénom + nom), sinon 1 */
 const iniOf = (prenom, nom = '') => { const p = String(prenom || '').trim().split(/[\s-]+/).filter(Boolean); const l = p.length > 1 ? p[0][0] + p[1][0] : (p[0] || '?')[0] + (String(nom || '').trim()[0] || ''); return l.toUpperCase(); };
@@ -7565,7 +7565,7 @@ const FILES = [
   ['Certificat de scolarité 2026-2027', 'fac', 1, [], 'pdf', 184, ['Certificat de scolarité', 'Année 2026-2027', `Inscription de ${ME_NAME} en licence 2 d’histoire.`]],
   ['Bilan orthophonique', 'bilans', 400, ['samir'], 'pdf', 920, ['Bilan orthophonique de suivi', 'Lecture plus lente que la moyenne, compréhension préservée.', 'Recommandations : temps majoré d’un tiers, supports numériques, consignes lues.']],
   ['Notification MDPH', 'mdph', 1100, ['samir'], 'pdf', 312, ['Notification de décision', 'Décision valable trois ans.']],
-  ['PPS terminale', 'pap', 900, ['samir'], 'pdf', 456, ['Projet personnalisé de scolarisation', 'Classe de terminale.', 'Supports agrandis, consignes reformulées.']],
+  ['PAP terminale', 'pap', 900, ['samir'], 'pdf', 456, ['Plan d’accompagnement personnalisé', 'Classe de terminale.', 'Supports agrandis, consignes reformulées.']],
   ['Aménagements bac 2024', 'pap', 820, ['samir'], 'pdf', 268, ['Décision d’aménagement des épreuves', 'Temps majoré d’un tiers.', 'Ordinateur sans correcteur.']],
   ['Compte rendu ergothérapie', 'bilans', 300, [], 'doc', 96, ['Compte rendu de séance', 'Clavier recommandé.', 'Logiciel de dictée conseillé.']],
   ['Photo carte étudiante', 'fac', 40, [], 'img', 1240, ['Carte étudiante', 'Université, campus des Chênes.']],
@@ -7771,7 +7771,7 @@ function bsRender() {
       <div class="col u-gap-18">
         <section class="ac-box fade"><div class="bs-step"><span class="bs-n">1</span><div><h2 class="t3">Pour quelle situation ?</h2><p class="small muted">Les besoins proposés changent selon ${tv('ta situation', 'votre situation')}.</p></div></div>
           <div class="bs-stages">${Object.entries(STAGES).map(([s, [i]]) => `<button class="bs-stage${s === BS.stage ? ' on' : ''}" data-act="bsStage" data-s="${s}" aria-pressed="${s === BS.stage}">${ic(i, 22)}<span>${stLabel(s)}</span></button>`).join('')}</div>
-          ${bsKid() ? `<label class="u-block u-mt-16"><span class="flabel">${tv('Prénom de ton enfant', 'Prénom de votre enfant')}</span><input class="field" id="bsChild" value="${esc(BS.enfant)}" autocomplete="off" placeholder="Par exemple : Lucas"></label>` : ''}
+          ${bsKid() ? `<label class="u-block u-mt-16"><span class="flabel">${tv('Prénom de ton enfant', 'Prénom de votre enfant')}</span><input class="field" id="bsChild" value="${esc(BS.enfant)}" autocomplete="off" placeholder="Par exemple : Léa"></label>` : ''}
           <label class="u-block u-mt-16"><span class="flabel">${BS.stage === 'Parent' ? tv('Établissement de ton enfant', 'Établissement de votre enfant') : BS.stage === 'Salarié' ? 'Entreprise et poste' : 'Établissement et classe'}</span><input class="field" id="bsPlace" value="${esc(BS.place)}"></label></section>
         <section class="ac-box fade"><div class="bs-step"><span class="bs-n">2</span><div class="grow"><h2 class="t3">${bsKid() ? tv('Ce qui aide ton enfant', 'Ce qui aide votre enfant') : 'Mes besoins'}</h2><p class="small muted">${n} affiché${n > 1 ? 's' : ''} sur la carte. ${tv('Garde les plus importants.', 'Gardez les plus importants.')}</p></div></div>
           <div class="bs-list">${all.map(([t, i], k) => `<button class="bs-line${BS.on[k] ? ' on' : ''}" data-act="bsTgl" data-i="${k}" role="switch" aria-checked="${!!BS.on[k]}"><span class="bs-ic">${ic(i, 18)}</span><span class="grow">${esc(t)}</span><span class="tgl${BS.on[k] ? ' on' : ''}"></span></button>`).join('')}</div>
@@ -7999,7 +7999,7 @@ const ACCESS = [
   { who: 'samir', what: 'Notification MDPH', when: inDays(-5), how: 'a téléchargé' },
   { who: 'lien', what: tv('Ta carte de besoins', 'Votre carte de besoins'), when: inDays(-1), how: 'Le lien de 7 jours a été ouvert' },
   { who: 'nadia', what: 'Renouvellement MDPH', when: inDays(-3), how: 'a consulté la démarche' },
-  { who: 'samir', what: 'PPS terminale', when: inDays(-12), how: 'a ouvert' },
+  { who: 'samir', what: 'PAP terminale', when: inDays(-12), how: 'a ouvert' },
 ];
 const accessRow = (a) => `<div class="row st-acc">${a.who === 'lien' ? `<span class="av st-acc-av">${ic('link', 16)}</span>` : avatar(a.who, 34)}<span class="grow"><b class="u-fw-600">${a.who === 'lien' ? a.how : `${M(a.who).name.split(' ')[0]} ${a.how}`}</b><span class="small muted u-block">${esc(a.what)} · ${relDay(a.when)}</span></span></div>`;
 ACT.stJournal = () => modal(`${mHead('Journal des accès')}<div>${ACCESS.map(accessRow).join('')}</div><div class="modal-f"><button class="btn sec" data-act="go" data-to="coffre">Gérer les partages</button><button class="btn pri" data-act="close">Fermer</button></div>`);

@@ -4289,10 +4289,10 @@ ACT.theme = () => setSetting('theme', isDark() ? 'light' : 'dark');
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySettings);
 applySettings();
 
-/* profil : celui de l'inscription s'il existe, sinon le compte de démonstration (Manon) */
+/* profil : celui de l'inscription s'il existe, sinon le compte de démonstration (Adam) */
 const PROFIL_ST = store.get('profil', {}) || {};
 const HAS_PROFIL = !!(PROFIL_ST.prenom && String(PROFIL_ST.prenom).trim());
-const PROFIL = { prenom: 'Manon', nom: 'Charfi', email: 'manon.charfi@mail.fr', etape: 'etudes', diff: ['lire', 'ecrire'], ...PROFIL_ST };
+const PROFIL = { prenom: 'Adam', nom: 'Charfi', email: 'adam.charfi@mail.fr', etape: 'etudes', diff: ['lire', 'ecrire'], ...PROFIL_ST };
 if (HAS_PROFIL) { PROFIL.prenom = String(PROFIL_ST.prenom).trim(); PROFIL.nom = PROFIL_ST.nom || ''; PROFIL.email = PROFIL_ST.email || ''; }
 /* initiales : 2 lettres pour un prénom composé (ou prénom + nom), sinon 1 */
 const iniOf = (prenom, nom = '') => { const p = String(prenom || '').trim().split(/[\s-]+/).filter(Boolean); const l = p.length > 1 ? p[0][0] + p[1][0] : (p[0] || '?')[0] + (String(nom || '').trim()[0] || ''); return l.toUpperCase(); };
