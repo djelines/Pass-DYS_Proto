@@ -785,7 +785,6 @@ html.big-cursor, html.big-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmln
   .hm-lio svg { width: 42px; }
   .hm-xp { max-width: none; }
   .hm-card-b { grid-column: 1 / -1; width: 100%; min-height: 46px; }
-  .hm-hero.game .hm-sum { display: none; }
   .hm-box { padding: var(--sp-12) var(--sp-14); border-radius: var(--r-8); gap: var(--sp-6); }
   .hm-h { min-height: 32px; }
   .hm-h h2 { font-size: var(--fs-17); }
@@ -3633,20 +3632,22 @@ html.role-parent .tabs .tab[data-nav="lio"], html.role-parent .tabbar .tb-i[data
 .es-tile:hover { transform: translateY(-2px); }
 .es-tile:active { transform: translateY(2px); box-shadow: var(--relief-1) color-mix(in srgb, var(--bc) 65%, var(--c-black)); }
 .es-tile:focus-visible { outline: 3px solid var(--dem); outline-offset: 3px; }
-.es-wm { position: absolute; right: -14px; bottom: -18px; opacity: .14; pointer-events: none; }
+.es-wm { position: absolute; right: -14px; bottom: -18px; color: var(--c-black); opacity: .12; pointer-events: none; } /* filigrane foncé : il passe sous le texte sans en baisser le contraste */
 .es-ic { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--r-8); background: rgba(255, 255, 255, .2); margin-bottom: auto; }
 .es-tile b { position: relative; margin-top: var(--sp-18); font-family: var(--title); font-size: var(--fs-18); font-weight: var(--fw-heavy); letter-spacing: -.02em; line-height: 1.15; }
-.es-sub { position: relative; margin-top: var(--sp-4); font-size: var(--fs-15); line-height: 1.3; opacity: .92; }
+.es-sub { position: relative; margin-top: var(--sp-4); font-size: var(--fs-15); line-height: 1.3; }
 
 @media (max-width: 1200px) { .es-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } .es-tile { min-height: 140px; } }
 @media (max-width: 600px) {
   .es { padding: var(--sp-14); gap: var(--sp-12); }
   .es-t { font-size: var(--fs-20); }
-  .es-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 138px; overflow-x: auto; margin: 0 -14px; padding: var(--sp-2) var(--sp-14) var(--sp-8); scroll-snap-type: x proximity; scrollbar-width: none; }
-  .es-tile { min-height: 132px; padding: var(--sp-12); scroll-snap-align: start; }
-  .es-ic { width: 38px; height: 38px; }
-  .es-tile b { font-size: var(--fs-16); margin-top: var(--sp-12); }
-  .es-sub { font-size: var(--fs-13-5); }
+  /* téléphone : les 8 outils visibles d'un coup, en 2 × 4, sans défilement de côté */
+  .es-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-10); }
+  .es-tile { flex-direction: row; align-items: center; gap: var(--sp-10); min-height: 64px; padding: var(--sp-10) var(--sp-12); }
+  .es-ic { flex-shrink: 0; width: 34px; height: 34px; margin-bottom: 0; }
+  .es-tile b { font-size: var(--fs-15); margin-top: 0; line-height: 1.2; }
+  .es-sub { display: none; }
+  .es-wm svg { width: 72px; height: 72px; }
 }
 
 /* Barre du haut (ordinateur) : logo et Pass'Dys à gauche, onglets à icônes, « Demander à Lio » en bouton blanc arrondi, puis Aa, son, rappels et compte */
