@@ -1980,7 +1980,6 @@ summary, .hero-note, .note { text-wrap: balance; }
 .cx-sec-r { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
 .cx-pp { display: inline-flex; align-items: center; gap: var(--sp-8); min-height: 36px; padding: 0 var(--sp-12) 0 var(--sp-4); border-radius: var(--r-4); background: var(--surf2); font-size: var(--fs-15); font-weight: var(--fw-medium); }
 .cx-pp .av { border: 0; }
-.cx-none { font-size: var(--fs-14); color: var(--sub); }
 .cx-f-left { margin-right: auto; }
 .cx-ppl { margin: 0; padding: 0; list-style: none; }
 .cx-ppl li { display: flex; align-items: center; gap: var(--sp-12); min-height: 60px; padding: var(--sp-8) 0; }
@@ -4011,10 +4010,8 @@ body { background: var(--page-bg); }
 .ml-tone { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--sp-2); min-height: 76px; }
 .ml-wait { justify-content: center; padding: var(--sp-60) 0; color: var(--lio); font-weight: var(--fw-semibold); gap: var(--sp-12); }
 
-/* réglages : en-têtes de section, journal des accès, raccourcis clavier, invitation */
+/* réglages : en-têtes de section, raccourcis clavier, invitation */
 .st-ic { width: 36px; height: 36px; border-radius: var(--r-8); display: flex; align-items: center; justify-content: center; color: var(--c-ink); }
-.st-acc { padding: var(--sp-10) 0; border-bottom: 1px solid var(--line2); align-items: flex-start; }
-.st-acc-av { width: 34px; height: 34px; background: var(--surf2); }
 .st-key { padding: var(--sp-12) 0; border-bottom: 1px solid var(--line2); }
 .av-invite { background: var(--c-lilas); color: var(--c-ink); }
 
@@ -4095,7 +4092,7 @@ body { background: var(--page-bg); }
       <div class="lg-box"><b>Ce qu’on garde</b><ul><li>Ton compte : prénom, e-mail, mot de passe chiffré.</li><li>Ta situation (école, études, travail) et tes besoins. <b>Jamais de diagnostic.</b></li><li>Tes démarches, tâches et rendez-vous.</li><li>Les documents de ton coffre, chiffrés.</li><li>Tes réglages d’affichage, gardés sur ton appareil.</li></ul></div>
       <div class="lg-box"><b>Pourquoi</b><p>Uniquement pour faire marcher le service que tu utilises. Rien n’est vendu, rien ne sert à la publicité.</p></div>
       <div class="lg-box"><b>Données de santé</b><p>Un bilan ou un certificat peut contenir des informations de santé. Elles ne sont gardées qu’avec ton accord explicite, donné quand tu ajoutes le document, et tu peux le retirer en supprimant le document.</p></div>
-      <div class="lg-box"><b>Qui les voit</b><p>Toi, et seulement les personnes que tu autorises, document par document. Le journal des accès, dans les réglages, montre qui a consulté quoi et quand.</p></div>
+      <div class="lg-box"><b>Qui les voit</b><p>Toi, et seulement les personnes que tu autorises, document par document.</p></div>
       <div class="lg-box"><b>Combien de temps</b><ul><li>Tant que ton compte est actif.</li><li>Effacées après 3 ans sans connexion, avec un message avant.</li><li>Les liens de ta carte de besoins expirent seuls : 24 heures, 7 jours ou 30 jours.</li></ul></div>
       <div class="lg-box"><b>Lio</b><p>Quand tu parles à Lio, il ne reçoit ni ton profil ni tes documents : seulement le texte que tu lui donnes.</p></div>
       <div class="lg-box"><b>Tes droits</b><p>Tu peux voir, corriger, exporter ou effacer tes données, et t’opposer à leur utilisation :</p><ul><li>Réglages, puis « Exporter mes données » ou « Supprimer mon compte » ;</li><li>ou par e-mail à dpo@passdys.fr. On répond sous un mois.</li></ul><p>Si tu n’es pas satisfait, tu peux saisir la CNIL sur cnil.fr.</p></div></section>
@@ -4120,7 +4117,7 @@ body { background: var(--page-bg); }
       <div class="lg-box"><b>Voies de recours</b><p>Si tu nous as signalé un problème et que la réponse ne te convient pas, tu peux contacter le Défenseur des droits :</p><ul><li>par le formulaire en ligne sur defenseurdesdroits.fr ;</li><li>par téléphone au 09 69 39 00 00 ;</li><li>auprès d’un délégué près de chez toi ;</li><li>par courrier, gratuit, sans timbre : Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.</li></ul></div></section>
 
     <section class="lg-sec" id="ethique" aria-labelledby="ethique-t"><h2 id="ethique-t">Éco-conception et éthique</h2>
-      <div class="lg-box"><b>Sobriété</b><ul><li>L’application pèse 846 Ko, l’inscription 129 Ko et le site 86 Ko, chacun sous le seuil d’1 Mo.</li><li>Aucune photo ni vidéo : les icônes et illustrations sont dessinées dans le code.</li><li>La carte ne charge que les environs de Cergy.</li><li>Le coffre affiche l’espace utilisé.</li></ul></div>
+      <div class="lg-box"><b>Sobriété</b><ul><li>L’application pèse 845 Ko, l’inscription 129 Ko et le site 86 Ko, chacun sous le seuil d’1 Mo.</li><li>Aucune photo ni vidéo : les icônes et illustrations sont dessinées dans le code.</li><li>La carte ne charge que les environs de Cergy.</li><li>Le coffre affiche l’espace utilisé.</li></ul></div>
       <div class="lg-box"><b>Outils libres</b><p>La carte utilise Leaflet et OpenStreetMap, deux projets libres, plutôt qu’un service fermé.</p></div>
       <div class="lg-box"><b>Respect de ton attention</b><ul><li>Points et niveaux désactivables : version simple, sans points ni niveaux.</li><li>Rappels dans l’application et par e-mail réglables séparément.</li><li>Pas de défilement sans fin, pas de notification pour te faire revenir.</li></ul></div>
       <div class="lg-box"><b>Inclusion</b><p>Pass’Dys est pensé pour les personnes dys et leurs proches : écrit court, une idée par phrase, formulaires en étapes, carte de besoins sans diagnostic.</p></div></section>

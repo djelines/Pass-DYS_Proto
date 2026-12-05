@@ -1980,7 +1980,6 @@ summary, .hero-note, .note { text-wrap: balance; }
 .cx-sec-r { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
 .cx-pp { display: inline-flex; align-items: center; gap: var(--sp-8); min-height: 36px; padding: 0 var(--sp-12) 0 var(--sp-4); border-radius: var(--r-4); background: var(--surf2); font-size: var(--fs-15); font-weight: var(--fw-medium); }
 .cx-pp .av { border: 0; }
-.cx-none { font-size: var(--fs-14); color: var(--sub); }
 .cx-f-left { margin-right: auto; }
 .cx-ppl { margin: 0; padding: 0; list-style: none; }
 .cx-ppl li { display: flex; align-items: center; gap: var(--sp-12); min-height: 60px; padding: var(--sp-8) 0; }
@@ -4011,10 +4010,8 @@ body { background: var(--page-bg); }
 .ml-tone { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--sp-2); min-height: 76px; }
 .ml-wait { justify-content: center; padding: var(--sp-60) 0; color: var(--lio); font-weight: var(--fw-semibold); gap: var(--sp-12); }
 
-/* réglages : en-têtes de section, journal des accès, raccourcis clavier, invitation */
+/* réglages : en-têtes de section, raccourcis clavier, invitation */
 .st-ic { width: 36px; height: 36px; border-radius: var(--r-8); display: flex; align-items: center; justify-content: center; color: var(--c-ink); }
-.st-acc { padding: var(--sp-10) 0; border-bottom: 1px solid var(--line2); align-items: flex-start; }
-.st-acc-av { width: 34px; height: 34px; background: var(--surf2); }
 .st-key { padding: var(--sp-12) 0; border-bottom: 1px solid var(--line2); }
 .av-invite { background: var(--c-lilas); color: var(--c-ink); }
 
@@ -7636,11 +7633,9 @@ document.addEventListener('drop', (e) => { const d = e.target.closest && e.targe
 const FF = (id) => FILES.find((f) => f.id === id);
 ACT.cfOpen = (el) => {
   const f = FF(el.dataset.id);
-  const log = ACCESS.filter((a) => a.what === f.name);
   const o = modal(`${mHeadD(esc(f.name), `${typeOf(f)[0]} · ${esc(folderName(f.folder))} · ajouté ${ago(f.age)} · ${size(f.kb)}`)}
     <div class="doc-page"><div class="doc-wm" aria-hidden="true">Document fictif</div><b class="doc-t">${esc(f.text[0])}</b>${f.text.slice(1).map((t) => `<p class="doc-p">${esc(t)}</p>`).join('')}${[90, 75, 85, 60].map((w) => `<i class="doc-l" style="width: ${w}%;" aria-hidden="true"></i>`).join('')}</div>
     <section class="cx-sec" aria-labelledby="cxWhoT"><h3 class="cx-h3" id="cxWhoT">Qui peut le voir</h3><div class="cx-sec-r">${f.shared.length ? f.shared.map((w) => `<span class="cx-pp">${avatar(w, 32)}${esc(M(w).name)}</span>`).join('') : `<span class="cx-priv">${ic('lock', 16)}${tv('Seulement toi', 'Seulement vous')}</span>`}</div></section>
-    <section class="cx-sec" aria-labelledby="cxLogT"><h3 class="cx-h3" id="cxLogT">Qui l’a ouvert</h3>${log.length ? log.map(accessRow).join('') : `<p class="cx-none">${tv('Personne d’autre que toi.', 'Personne d’autre que vous.')}</p>`}</section>
     <div class="modal-f"><button class="btn ghost cx-f-left" data-act="say" data-t="${esc(f.text.join('. '))}">${ic('volume', 18)}Écouter</button><button class="btn sec" data-act="cfDl" data-id="${f.id}">${ic('download', 18)}Télécharger</button><button class="btn pri" data-act="cfMore" data-id="${f.id}">${ic('users', 18)}Partager et ranger</button></div>`);
   $('.modal', o).classList.add('m-doc');
 };
@@ -7868,7 +7863,6 @@ const SX_SYN = {
   'Rappels par e-mail': 'notifications notif rappels alertes mail email courriel',
   'Affichage des points': 'points niveaux jeu badges motivation simple',
   'Partager mon espace': 'partage partager parent parents prof professeur soignant inviter acces',
-  'Journal des accès': 'journal acces historique partage parent qui',
   'Exporter mes données': 'export exporter donnees telecharger rgpd fichier',
   Cookies: 'cookies traceurs confidentialite',
   'Informations légales': 'cgu mentions legales confidentialite conditions',
@@ -7911,8 +7905,7 @@ function paintSettings() {
       ${sxRow('Rappels par e-mail', sw('mail', 'Rappels par e-mail'), 'Avant une échéance ou un rendez-vous')}`)}
     ${sxSec('jeu', `${SET.game ? `<div class="sx-game" data-q="${sxNorm('niveau points recompenses')}"><div class="sx-game-b"><span class="sx-game-ic" aria-hidden="true">${ic('trophy', 26)}</span><span><b>Niveau ${GAME.level}</b><span>${GAME.xp} points sur ${GAME.next} pour le niveau ${GAME.level + 1}</span></span></div><span class="sx-game-bar" role="img" aria-label="${Math.round((GAME.xp / GAME.next) * 100)} % du niveau suivant"><i style="width: ${Math.round((GAME.xp / GAME.next) * 100)}%;"></i></span></div>` : ''}
       ${sxRow('Affichage des points', `<div class="seg"><button class="${SET.game ? 'on' : ''}" data-act="setGame" data-v="1">Avec des points</button><button class="${SET.game ? '' : 'on'}" data-act="setGame" data-v="0">Version simple</button></div>`, SET.game ? tv('Tu gagnes des points et des niveaux quand tu avances.', 'Vous gagnez des points et des niveaux quand vous avancez.') : 'Sans points ni niveaux. Tout le reste fonctionne pareil.')}`)}
-    ${sxSec('partage', `${sxRow('Partager mon espace', `<button class="btn pri sm" data-act="stShare">${ic('share', 18)}Partager</button>`, tv('Un parent, un prof ou un soignant voit ce que tu choisis', 'Un parent, un prof ou un soignant voit ce que vous choisissez'))}<div id="stPeople">${['Samir Charfi · Parent 1', 'Nadia Charfi · Parent 2 (invitée)'].map((n, i) => `<div class="st-row" data-q="${sxNorm(`${n} parent partage acces`)}"><span class="row"><span class="av" style="background: ${i ? PAL.corail : PAL.pale}; color: var(--c-ink);">${i ? 'NC' : 'SC'}</span><span>${n}</span></span><button class="btn bad sm" data-act="stRevoke" data-n="${n.split(' ')[0]}" aria-label="Retirer l’accès à ${n}">Retirer l’accès</button></div>`).join('')}</div>
-      ${sxRow('Journal des accès', btn('stJournal', 'Voir'), tv('Qui a consulté tes documents et ta carte', 'Qui a consulté vos documents et votre carte'))}`)}
+    ${sxSec('partage', `${sxRow('Partager mon espace', `<button class="btn pri sm" data-act="stShare">${ic('share', 18)}Partager</button>`, tv('Un parent, un prof ou un soignant voit ce que tu choisis', 'Un parent, un prof ou un soignant voit ce que vous choisissez'))}<div id="stPeople">${['Samir Charfi · Parent 1', 'Nadia Charfi · Parent 2 (invitée)'].map((n, i) => `<div class="st-row" data-q="${sxNorm(`${n} parent partage acces`)}"><span class="row"><span class="av" style="background: ${i ? PAL.corail : PAL.pale}; color: var(--c-ink);">${i ? 'NC' : 'SC'}</span><span>${n}</span></span><button class="btn bad sm" data-act="stRevoke" data-n="${n.split(' ')[0]}" aria-label="Retirer l’accès à ${n}">Retirer l’accès</button></div>`).join('')}</div>`)}
     ${sxSec('donnees', `${sxRow('Exporter mes données', btn('stExport', `${ic('download', 16)}Exporter`), tv('Un fichier avec tout ce que Pass’Dys garde sur toi', 'Un fichier avec tout ce que Pass’Dys garde sur vous'))}
       ${sxRow('Cookies', btn('cookies', 'Gérer'), tv('Seulement le nécessaire, sauf si tu acceptes plus', 'Seulement le nécessaire, sauf si vous acceptez plus'))}
       ${sxRow('Informations légales', '<a class="btn sec sm" href="informations.html#cgu">Lire</a>', 'Conditions, confidentialité, mentions')}`)}
@@ -7994,15 +7987,6 @@ ACT.sxAns = (el) => { const s = SX_Q[sxI]; const v = el.dataset.v; if (s.k === '
 ACT.sxNext = () => { sxI++; sxGuidePaint(); };
 ACT.sxPrev = () => { sxI = Math.max(0, sxI - 1); sxGuidePaint(); };
 ACT.sxSay = () => speak(SX_Q[sxI].q);
-const ACCESS = [
-  { who: 'samir', what: 'Bilan orthophonique', when: inDays(-2), how: 'a ouvert' },
-  { who: 'samir', what: 'Notification MDPH', when: inDays(-5), how: 'a téléchargé' },
-  { who: 'lien', what: tv('Ta carte de besoins', 'Votre carte de besoins'), when: inDays(-1), how: 'Le lien de 7 jours a été ouvert' },
-  { who: 'nadia', what: 'Renouvellement MDPH', when: inDays(-3), how: 'a consulté la démarche' },
-  { who: 'samir', what: 'PAP terminale', when: inDays(-12), how: 'a ouvert' },
-];
-const accessRow = (a) => `<div class="row st-acc">${a.who === 'lien' ? `<span class="av st-acc-av">${ic('link', 16)}</span>` : avatar(a.who, 34)}<span class="grow"><b class="u-fw-600">${a.who === 'lien' ? a.how : `${M(a.who).name.split(' ')[0]} ${a.how}`}</b><span class="small muted u-block">${esc(a.what)} · ${relDay(a.when)}</span></span></div>`;
-ACT.stJournal = () => modal(`${mHead('Journal des accès')}<div>${ACCESS.map(accessRow).join('')}</div><div class="modal-f"><button class="btn sec" data-act="go" data-to="coffre">Gérer les partages</button><button class="btn pri" data-act="close">Fermer</button></div>`);
 ACT.stExport = () => {
   const data = { exporte_le: new Date().toISOString(), profil: { prenom: PROFIL.prenom, nom: PROFIL.nom, email: ME_EMAIL, ...(PROFIL.enfant ? { enfant: PROFIL.enfant } : {}) }, reglages: SET, carte_de_besoins: { situation: BS.stage, besoins: bsActive().map(([t]) => t) }, demarches: BOARDS.map((b) => ({ nom: b.name, taches: b.cards.map((c) => ({ titre: c.title, colonne: c.col, echeance: c.due ? c.due.toISOString().slice(0, 10) : null })) })), documents: FILES.map((f) => ({ nom: f.name, dossier: folderName(f.folder), partage_avec: f.shared })) };
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'passdys-mes-donnees.json'; document.body.append(a); a.click(); a.remove(); } catch (e) { data.erreur = true; }
