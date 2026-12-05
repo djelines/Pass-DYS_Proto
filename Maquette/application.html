@@ -3756,6 +3756,18 @@ html.role-parent .tabs .tab[data-nav="lio"], html.role-parent .tabbar .tb-i[data
 
 .ox-src { margin-bottom: var(--sp-16); }
 .ml-pj-add { border-style: dashed; }
+
+/* application en pleine largeur : plus de colonne centrée */
+.screen > .page, [data-id] .page { max-width: none; }
+.topbar { padding-left: var(--sp-24); padding-right: var(--sp-24); }
+.bx-top, .bx-body { max-width: none; }
+.bx-rays { padding-left: var(--sp-24); padding-right: var(--sp-24); }
+.wrapx, .dv, .wz, [data-id="chat"] .ch { max-width: none; }
+@media (min-width: 601px) {
+  .screen:not(.dm-full):not([data-id="boutique"]) > .page { padding-left: var(--sp-24); padding-right: var(--sp-24); }
+  .bx-top, .bx-body, .wrapx { padding-left: var(--sp-24); padding-right: var(--sp-24); }
+}
+@media (max-width: 600px) { .topbar { padding-left: var(--sp-16); padding-right: var(--sp-16); } }
 </style>
 <style>/* required styles */
 
