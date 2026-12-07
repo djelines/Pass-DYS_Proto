@@ -1,8 +1,0 @@
----
-title: Pass'Dys - Relations des tables du coffre
----
-erDiagram
-  utilisateur ||--o{ dossier : "a ses dossiers"
-  dossier ||--o{ document : "contient"
-  document ||--o{ document_partage : "est partagé avec"
-  utilisateur ||--o{ document_partage : "peut voir"
