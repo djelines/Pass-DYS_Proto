@@ -1,0 +1,9 @@
+---
+title: Pass'Dys - Relations des tables utilisateur
+---
+erDiagram
+  users ||--|| settings : "a ses réglages"
+  users ||--o{ user_difficulties : "déclare"
+  difficulties ||--o{ user_difficulties : "est choisie"
+  users ||--o{ space_shares : "partage son espace"
+  users |o--o{ space_shares : "est invité"

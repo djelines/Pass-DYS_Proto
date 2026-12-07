@@ -1,0 +1,22 @@
+---
+title: Pass'Dys - Tables des outils de Lio
+---
+erDiagram
+  discussions {
+    uuid id PK
+    uuid user_id FK
+    varchar tool "chat, homework"
+    varchar subject "pour les devoirs, ex. Maths"
+    timestamp created_at
+  }
+  messages {
+    uuid id PK
+    uuid discussion_id FK
+    varchar author "user, lio"
+    text text
+    varchar type "facultatif : instruction, simple, step, hint, end"
+    varchar suggested_tool "facultatif : read, calculate, write..."
+  }
+  users {
+    uuid id PK
+  }

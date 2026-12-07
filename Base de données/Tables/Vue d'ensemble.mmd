@@ -1,0 +1,223 @@
+---
+title: Pass'Dys - Toute la base de données
+---
+erDiagram
+  direction LR
+  %% Utilisateur
+  users {
+    uuid id PK
+    varchar first_name
+    varchar email UK
+    varchar password_hash "haché"
+    varchar life_stage "primary, middle_school, high_school, higher_ed, working, parent"
+    varchar child_first_name "si parent"
+    boolean points_enabled
+    int points
+    int level
+    timestamp created_at
+  }
+  %% Utilisateur
+  settings {
+    uuid id PK
+    uuid user_id FK
+    varchar font "atkinson, figtree, opendyslexic"
+    varchar text_size "normal, large, extra_large"
+    varchar spacing "normal, wide, extra_wide"
+    boolean high_contrast
+    varchar theme "light, dark, auto"
+    boolean sound
+    varchar voice_speed "slow, normal, fast"
+    varchar reading_guide "none, ruler, mask"
+    boolean underlined_links
+    boolean large_cursor
+    boolean reduced_motion
+    boolean app_reminders
+    boolean email_reminders
+  }
+  %% Utilisateur
+  difficulties {
+    uuid id PK
+    varchar name "read, write, count, speak, organize"
+  }
+  %% Utilisateur
+  user_difficulties {
+    uuid user_id PK, FK
+    uuid difficulty_id PK, FK
+  }
+  %% Utilisateur
+  space_shares {
+    uuid id PK
+    uuid user_id FK "qui partage"
+    uuid invitee_id FK "facultatif, rempli quand l'invité a un compte"
+    varchar email "de la personne invitée"
+    varchar role "parent, teacher, carer, other"
+    boolean can_see_procedures
+    boolean can_see_appointments
+    boolean can_see_card
+    boolean can_see_documents
+    varchar token UK "lien passdys.fr/p/..."
+    timestamp expires_at "le lien marche 7 jours"
+  }
+  %% Démarches
+  procedures {
+    uuid id PK
+    uuid user_id FK "créateur"
+    varchar name
+    varchar template "exams, pap, pps, mdph, rqth, workplace, other"
+  }
+  %% Démarches
+  columns {
+    uuid id PK
+    uuid procedure_id FK
+    varchar name "À faire, En cours, En attente, Fait"
+    int position
+    boolean is_done "vrai pour Fait"
+  }
+  %% Démarches
+  steps {
+    uuid id PK
+    uuid column_id FK
+    varchar title
+    text description
+    date due_date
+    int position
+  }
+  %% Démarches
+  checklist_items {
+    uuid id PK
+    uuid step_id FK
+    varchar text
+    boolean done
+  }
+  %% Démarches
+  labels {
+    uuid id PK
+    uuid procedure_id FK
+    varchar name "Documents, Rendez-vous, Urgent..."
+    varchar color
+  }
+  %% Démarches
+  step_labels {
+    uuid step_id PK, FK
+    uuid label_id PK, FK
+  }
+  %% Démarches
+  procedure_members {
+    uuid procedure_id PK, FK
+    uuid user_id PK, FK
+    varchar permission "edit, view"
+  }
+  %% Démarches
+  step_assignees {
+    uuid step_id PK, FK
+    uuid user_id PK, FK
+  }
+  %% Démarches
+  appointments {
+    uuid id PK
+    uuid user_id FK
+    uuid procedure_id FK "facultatif"
+    varchar title
+    date date
+    time time
+    varchar location
+  }
+  %% Coffre
+  folders {
+    uuid id PK
+    uuid user_id FK
+    varchar name "Fac, Bilans, MDPH, PAP et PPS, RQTH..."
+    varchar color
+  }
+  %% Coffre
+  documents {
+    uuid id PK
+    uuid folder_id FK
+    varchar name
+    varchar type "pdf, image, text"
+    int size_kb
+    varchar storage_key "où le fichier est stocké"
+    bytea iv "12 octets aléatoires par fichier, pour AES-256-GCM"
+    bytea auth_tag "16 octets, prouve que le fichier n'a pas été modifié"
+    timestamp added_at "à renouveler après 1 an"
+  }
+  %% Coffre
+  document_shares {
+    uuid document_id PK, FK
+    uuid user_id PK, FK "personne qui peut le voir"
+  }
+  %% Carte de besoins
+  need_cards {
+    uuid id PK
+    uuid user_id FK, UK
+    varchar life_stage "primary, middle_school, high_school, higher_ed, working, parent"
+    varchar school "facultatif"
+  }
+  %% Carte de besoins
+  needs {
+    uuid id PK
+    uuid card_id FK
+    varchar text "ex. Du temps en plus aux examens"
+    boolean visible "visible sur la carte ou non"
+  }
+  %% Carte de besoins
+  card_links {
+    uuid id PK
+    uuid card_id FK
+    varchar token UK "passdys.fr/c/..."
+    timestamp expires_at "24 h, 7 jours ou 30 jours"
+    boolean active "faux après Arrêter"
+  }
+  %% Lieux et annuaire
+  saved_places {
+    uuid user_id PK, FK
+    varchar source PK "google, annuaire_sante"
+    varchar place_id PK "identifiant du lieu chez la source, seul champ que Google autorise à stocker"
+  }
+  %% Boutique
+  articles {
+    uuid id PK
+    varchar category "read, write, count, organize, calm, app"
+    varchar title
+    text description
+    text highlights "un par ligne"
+    varchar photo "facultatif"
+    varchar photo_credit "facultatif, auteur et licence"
+    date price_checked_at
+  }
+  %% Boutique
+  article_dys_types {
+    uuid article_id PK, FK
+    varchar dys_type PK "dyslexia, dysorthographia, dysgraphia, dyspraxia, dyscalculia"
+  }
+  %% Boutique
+  offers {
+    uuid id PK
+    uuid article_id FK
+    varchar merchant "ex. Hop'Toys"
+    decimal price "0 si gratuit"
+    varchar url
+    varchar detail "ex. Lot de 10"
+  }
+  %% Boutique
+  list_items {
+    uuid user_id PK, FK
+    uuid article_id PK, FK
+  }
+  %% Outils de Lio
+  discussions {
+    uuid id PK
+    uuid user_id FK
+    varchar tool "chat, homework"
+    varchar subject "pour les devoirs, ex. Maths"
+    timestamp created_at
+  }
+  %% Outils de Lio
+  messages {
+    uuid id PK
+    uuid discussion_id FK
+    varchar author "user, lio"
+    text text
+    varchar type "facultatif : instruction, simple, step, hint, end"
+    varchar suggested_tool "facultatif : read, calculate, write..."
+  }

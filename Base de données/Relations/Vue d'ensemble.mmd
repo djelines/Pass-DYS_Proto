@@ -1,0 +1,44 @@
+---
+title: Pass'Dys - Toutes les relations
+---
+erDiagram
+  direction LR
+  %% Utilisateur
+  users ||--|| settings : "a ses réglages"
+  users ||--o{ user_difficulties : "déclare"
+  difficulties ||--o{ user_difficulties : "est choisie"
+  users ||--o{ space_shares : "partage son espace"
+  users |o--o{ space_shares : "est invité"
+  %% Démarches
+  users ||--o{ procedures : "crée"
+  procedures ||--|{ columns : "est rangée en"
+  columns ||--o{ steps : "contient"
+  steps ||--o{ checklist_items : "a une liste à cocher"
+  procedures ||--o{ labels : "a ses étiquettes"
+  steps ||--o{ step_labels : "porte"
+  labels ||--o{ step_labels : "classe"
+  procedures ||--o{ procedure_members : "est partagée avec"
+  users ||--o{ procedure_members : "est membre de"
+  steps ||--o{ step_assignees : "est confiée à"
+  users ||--o{ step_assignees : "s'occupe de"
+  users ||--o{ appointments : "prévoit"
+  procedures |o--o{ appointments : "peut être liée à"
+  %% Coffre
+  users ||--o{ folders : "a ses dossiers"
+  folders ||--o{ documents : "contient"
+  documents ||--o{ document_shares : "est partagé avec"
+  users ||--o{ document_shares : "peut voir"
+  %% Carte de besoins
+  users ||--o| need_cards : "a une carte"
+  need_cards ||--o{ needs : "liste"
+  need_cards ||--o{ card_links : "est partagée par"
+  %% Lieux et annuaire
+  users ||--o{ saved_places : "garde des lieux"
+  %% Boutique
+  articles ||--o{ article_dys_types : "est pensé pour"
+  articles ||--|{ offers : "est vendu par"
+  users ||--o{ list_items : "garde dans sa liste"
+  articles ||--o{ list_items : "est gardé"
+  %% Outils de Lio
+  users ||--o{ discussions : "parle avec Lio"
+  discussions ||--|{ messages : "contient"

@@ -1,0 +1,33 @@
+---
+title: Pass'Dys - Tables de la boutique
+---
+erDiagram
+  articles {
+    uuid id PK
+    varchar category "read, write, count, organize, calm, app"
+    varchar title
+    text description
+    text highlights "un par ligne"
+    varchar photo "facultatif"
+    varchar photo_credit "facultatif, auteur et licence"
+    date price_checked_at
+  }
+  article_dys_types {
+    uuid article_id PK, FK
+    varchar dys_type PK "dyslexia, dysorthographia, dysgraphia, dyspraxia, dyscalculia"
+  }
+  offers {
+    uuid id PK
+    uuid article_id FK
+    varchar merchant "ex. Hop'Toys"
+    decimal price "0 si gratuit"
+    varchar url
+    varchar detail "ex. Lot de 10"
+  }
+  list_items {
+    uuid user_id PK, FK
+    uuid article_id PK, FK
+  }
+  users {
+    uuid id PK
+  }

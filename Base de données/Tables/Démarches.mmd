@@ -1,0 +1,62 @@
+---
+title: Pass'Dys - Tables des démarches
+---
+erDiagram
+  procedures {
+    uuid id PK
+    uuid user_id FK "créateur"
+    varchar name
+    varchar template "exams, pap, pps, mdph, rqth, workplace, other"
+  }
+  columns {
+    uuid id PK
+    uuid procedure_id FK
+    varchar name "À faire, En cours, En attente, Fait"
+    int position
+    boolean is_done "vrai pour Fait"
+  }
+  steps {
+    uuid id PK
+    uuid column_id FK
+    varchar title
+    text description
+    date due_date
+    int position
+  }
+  checklist_items {
+    uuid id PK
+    uuid step_id FK
+    varchar text
+    boolean done
+  }
+  labels {
+    uuid id PK
+    uuid procedure_id FK
+    varchar name "Documents, Rendez-vous, Urgent..."
+    varchar color
+  }
+  step_labels {
+    uuid step_id PK, FK
+    uuid label_id PK, FK
+  }
+  procedure_members {
+    uuid procedure_id PK, FK
+    uuid user_id PK, FK
+    varchar permission "edit, view"
+  }
+  step_assignees {
+    uuid step_id PK, FK
+    uuid user_id PK, FK
+  }
+  appointments {
+    uuid id PK
+    uuid user_id FK
+    uuid procedure_id FK "facultatif"
+    varchar title
+    date date
+    time time
+    varchar location
+  }
+  users {
+    uuid id PK
+  }

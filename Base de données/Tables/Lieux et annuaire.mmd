@@ -1,0 +1,12 @@
+---
+title: Pass'Dys - Tables des lieux et de l'annuaire
+---
+erDiagram
+  saved_places {
+    uuid user_id PK, FK
+    varchar source PK "google, annuaire_sante"
+    varchar place_id PK "identifiant du lieu chez la source, seul champ que Google autorise à stocker"
+  }
+  users {
+    uuid id PK
+  }

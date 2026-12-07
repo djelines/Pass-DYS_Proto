@@ -1,0 +1,26 @@
+---
+title: Pass'Dys - Tables de la carte de besoins
+---
+erDiagram
+  need_cards {
+    uuid id PK
+    uuid user_id FK, UK
+    varchar life_stage "primary, middle_school, high_school, higher_ed, working, parent"
+    varchar school "facultatif"
+  }
+  needs {
+    uuid id PK
+    uuid card_id FK
+    varchar text "ex. Du temps en plus aux examens"
+    boolean visible "visible sur la carte ou non"
+  }
+  card_links {
+    uuid id PK
+    uuid card_id FK
+    varchar token UK "passdys.fr/c/..."
+    timestamp expires_at "24 h, 7 jours ou 30 jours"
+    boolean active "faux après Arrêter"
+  }
+  users {
+    uuid id PK
+  }

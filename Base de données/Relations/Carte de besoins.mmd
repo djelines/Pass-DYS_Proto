@@ -1,0 +1,7 @@
+---
+title: Pass'Dys - Relations des tables de la carte de besoins
+---
+erDiagram
+  users ||--o| need_cards : "a une carte"
+  need_cards ||--o{ needs : "liste"
+  need_cards ||--o{ card_links : "est partagée par"

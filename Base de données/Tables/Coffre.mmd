@@ -1,0 +1,28 @@
+---
+title: Pass'Dys - Tables du coffre
+---
+erDiagram
+  folders {
+    uuid id PK
+    uuid user_id FK
+    varchar name "Fac, Bilans, MDPH, PAP et PPS, RQTH..."
+    varchar color
+  }
+  documents {
+    uuid id PK
+    uuid folder_id FK
+    varchar name
+    varchar type "pdf, image, text"
+    int size_kb
+    varchar storage_key "où le fichier est stocké"
+    bytea iv "12 octets aléatoires par fichier, pour AES-256-GCM"
+    bytea auth_tag "16 octets, prouve que le fichier n'a pas été modifié"
+    timestamp added_at "à renouveler après 1 an"
+  }
+  document_shares {
+    uuid document_id PK, FK
+    uuid user_id PK, FK "personne qui peut le voir"
+  }
+  users {
+    uuid id PK
+  }

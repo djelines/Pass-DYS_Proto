@@ -1,0 +1,8 @@
+---
+title: Pass'Dys - Relations de la boutique
+---
+erDiagram
+  articles ||--o{ article_dys_types : "est pensé pour"
+  articles ||--|{ offers : "est vendu par"
+  users ||--o{ list_items : "garde dans sa liste"
+  articles ||--o{ list_items : "est gardé"
