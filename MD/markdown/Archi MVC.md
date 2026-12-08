@@ -19,8 +19,8 @@ flowchart LR
 ```
 
 - **Vue** : ce que l'utilisateur voit. Aucune règle métier, elle affiche et envoie.
-- **Contrôleur** : reçoit la requête, valide l'entrée avec Zod, vérifie les droits, appelle le service.
-- **Service** : les règles (créer les étapes d'un modèle, chiffrer un document). Ajouté par NestJS entre C et M.
+- **Contrôleur** : reçoit la requête, valide l'entrée avec Zod, appelle le service.
+- **Service** : les règles (vérifier les droits : propriétaire, partage, rôle ; créer les étapes d'un modèle ; chiffrer un document). Ajouté par NestJS entre C et M.
 - **Modèle** : la forme des données (Zod), les tables (Drizzle) et les requêtes (repository).
 
 C'est un MVC « séparé » : la vue tourne dans le navigateur, contrôleur et modèle sur le serveur. Ils se parlent en JSON.
@@ -144,8 +144,11 @@ sequenceDiagram
 
     U->>V: coche « Certificat médical »
     V->>C: PATCH /procedures/12/steps/4
-    C->>C: valide avec StepSchema (Zod)<br/>vérifie que Lucas y a droit
-    C->>S: moveStep(étape 4, colonne Fait)
+    C->>C: valide avec StepSchema (Zod)
+    C->>S: moveStep(étape 4, colonne Fait, Lucas)
+    S->>M: lire la démarche 12 (propriétaire, partage)
+    M-->>S: démarche
+    S->>S: vérifie que Lucas y a droit<br/>(sinon 404)
     S->>M: changer la colonne de l'étape
     M->>DB: UPDATE préparé (Drizzle)
     DB-->>M: ok
