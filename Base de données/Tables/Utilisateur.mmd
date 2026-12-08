@@ -5,12 +5,13 @@ erDiagram
   users {
     uuid id PK
     varchar first_name
-    varchar email UK
+    varchar email UK "enregistré en minuscules : Lea@x.fr et lea@x.fr = 1 seul compte"
     varchar password_hash "haché avec Argon2"
     enum role "child, adult, parent : décide des droits (Lio, boutique, tutoiement)"
     enum life_stage "NULL si parent · primary, middle_school, high_school, higher_ed, working"
     date birth_date "NULL si parent · sert à la règle des moins de 15 ans"
     timestamp parental_consent_at "NULL · accord d'un parent, obligatoire avant 15 ans"
+    uuid parental_consent_by FK "NULL · le parent qui a donné l'accord · ON DELETE SET NULL"
     timestamp health_consent_at "NULL · accord pour les données de santé, avant le premier document du coffre"
     boolean points_enabled "défaut vrai"
     int points "défaut 0 · le niveau se calcule à partir des points"
@@ -41,8 +42,8 @@ erDiagram
   }
   space_shares {
     uuid id PK
-    uuid owner_id FK "qui partage · ON DELETE CASCADE"
-    uuid invitee_id FK "NULL tant que l'invité n'a pas de compte · ON DELETE CASCADE"
+    uuid owner_id FK "qui partage · UNIQUE avec invitee_id · ON DELETE CASCADE"
+    uuid invitee_id FK "NULL tant que l'invité n'a pas de compte · UNIQUE avec owner_id · ON DELETE CASCADE"
     varchar invitee_email "ex. service handicap, sans compte"
     enum role "parent, teacher, carer, guest"
     varchar token_hash UK "empreinte du lien passdys.fr/p/..., jamais le lien lui-même"

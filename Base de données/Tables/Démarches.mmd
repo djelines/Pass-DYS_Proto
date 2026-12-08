@@ -13,9 +13,12 @@ erDiagram
     uuid template_id FK "ON DELETE CASCADE"
     varchar title "ex. Rassembler les bilans"
     text description "NULL"
-    enum label "NULL · documents, appointment, mail, urgent"
     int due_in_days "NULL · échéance = date de création + n jours"
     int position
+  }
+  template_step_labels {
+    uuid template_step_id PK, FK "ON DELETE CASCADE"
+    enum label PK "documents, appointment, mail, urgent · copiées dans step_labels"
   }
   procedures {
     uuid id PK

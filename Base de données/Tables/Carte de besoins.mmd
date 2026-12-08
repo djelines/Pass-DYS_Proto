@@ -3,14 +3,13 @@ title: "Pass'Dys - Tables de la carte de besoins · tout est NOT NULL sauf NULL 
 ---
 erDiagram
   need_cards {
-    uuid id PK
-    uuid user_id FK, UK "une carte par user · ON DELETE CASCADE"
+    uuid user_id PK, FK "clé primaire = 1 seule carte par user, comme settings · ON DELETE CASCADE"
     varchar school "NULL"
     timestamp updated_at
   }
   needs {
     uuid id PK
-    uuid card_id FK "ON DELETE CASCADE"
+    uuid user_id FK "la carte · ON DELETE CASCADE"
     varchar text "ex. Du temps en plus aux examens"
     boolean visible "défaut vrai · visible sur la carte ou non"
     int position "ordre sur la carte"
@@ -23,7 +22,7 @@ erDiagram
   }
   card_links {
     uuid id PK
-    uuid card_id FK "ON DELETE CASCADE"
+    uuid user_id FK "la carte · ON DELETE CASCADE"
     varchar token_hash UK "empreinte du lien passdys.fr/c/..."
     timestamp expires_at "24 h, 7 jours ou 30 jours"
     boolean active "défaut vrai · faux après Arrêter"

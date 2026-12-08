@@ -3,6 +3,7 @@ title: Pass'Dys - Relations des tables des démarches
 ---
 erDiagram
   procedure_templates ||--|{ template_steps : "prévoit"
+  template_steps ||--o{ template_step_labels : "porte"
   procedure_templates |o--o{ procedures : "sert de modèle à"
   users ||--o{ procedures : "crée"
   procedures ||--o{ steps : "contient"

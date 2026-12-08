@@ -5,14 +5,15 @@ erDiagram
   direction LR
   %% Utilisateur
   users {
-uuid id PK
+    uuid id PK
     varchar first_name
-    varchar email UK
+    varchar email UK "enregistré en minuscules : Lea@x.fr et lea@x.fr = 1 seul compte"
     varchar password_hash "haché avec Argon2"
     enum role "child, adult, parent : décide des droits (Lio, boutique, tutoiement)"
     enum life_stage "NULL si parent · primary, middle_school, high_school, higher_ed, working"
     date birth_date "NULL si parent · sert à la règle des moins de 15 ans"
     timestamp parental_consent_at "NULL · accord d'un parent, obligatoire avant 15 ans"
+    uuid parental_consent_by FK "NULL · le parent qui a donné l'accord · ON DELETE SET NULL"
     timestamp health_consent_at "NULL · accord pour les données de santé, avant le premier document du coffre"
     boolean points_enabled "défaut vrai"
     int points "défaut 0 · le niveau se calcule à partir des points"
@@ -22,7 +23,7 @@ uuid id PK
   }
   %% Utilisateur
   settings {
-uuid user_id PK, FK "clé primaire = 1 seule ligne par user · ON DELETE CASCADE"
+    uuid user_id PK, FK "clé primaire = 1 seule ligne par user · ON DELETE CASCADE"
     enum font "atkinson, figtree, opendyslexic"
     enum text_size "normal, large, extra_large"
     enum spacing "normal, wide, extra_wide"
@@ -40,14 +41,14 @@ uuid user_id PK, FK "clé primaire = 1 seule ligne par user · ON DELETE CASCADE
   }
   %% Utilisateur
   user_difficulties {
-uuid user_id PK, FK "ON DELETE CASCADE"
+    uuid user_id PK, FK "ON DELETE CASCADE"
     enum difficulty PK "read, write, count, speak, organize"
   }
   %% Utilisateur
   space_shares {
-uuid id PK
-    uuid owner_id FK "qui partage · ON DELETE CASCADE"
-    uuid invitee_id FK "NULL tant que l'invité n'a pas de compte · ON DELETE CASCADE"
+    uuid id PK
+    uuid owner_id FK "qui partage · UNIQUE avec invitee_id · ON DELETE CASCADE"
+    uuid invitee_id FK "NULL tant que l'invité n'a pas de compte · UNIQUE avec owner_id · ON DELETE CASCADE"
     varchar invitee_email "ex. service handicap, sans compte"
     enum role "parent, teacher, carer, guest"
     varchar token_hash UK "empreinte du lien passdys.fr/p/..., jamais le lien lui-même"
@@ -57,24 +58,28 @@ uuid id PK
   }
   %% Démarches
   procedure_templates {
-uuid id PK
+    uuid id PK
     varchar name "Aménagement d'examens, PAP, PPS, Dossier MDPH, RQTH, Aménagement de poste"
     enum life_stage "NULL si proposé à tous · primary, middle_school, high_school, higher_ed, working"
     varchar source_url "service-public.fr, monparcourshandicap.gouv.fr, agefiph.fr"
   }
   %% Démarches
   template_steps {
-uuid id PK
+    uuid id PK
     uuid template_id FK "ON DELETE CASCADE"
     varchar title "ex. Rassembler les bilans"
     text description "NULL"
-    enum label "NULL · documents, appointment, mail, urgent"
     int due_in_days "NULL · échéance = date de création + n jours"
     int position
   }
   %% Démarches
+  template_step_labels {
+    uuid template_step_id PK, FK "ON DELETE CASCADE"
+    enum label PK "documents, appointment, mail, urgent · copiées dans step_labels"
+  }
+  %% Démarches
   procedures {
-uuid id PK
+    uuid id PK
     uuid owner_id FK "créateur · ON DELETE CASCADE"
     uuid template_id FK "NULL si démarche libre · ON DELETE SET NULL"
     varchar name
@@ -84,7 +89,7 @@ uuid id PK
   }
   %% Démarches
   steps {
-uuid id PK
+    uuid id PK
     uuid procedure_id FK "ON DELETE CASCADE"
     enum status "todo, in_progress, waiting, done · remplace la table columns"
     int position "ordre dans la colonne"
@@ -99,7 +104,7 @@ uuid id PK
   }
   %% Démarches
   checklist_items {
-uuid id PK
+    uuid id PK
     uuid step_id FK "ON DELETE CASCADE"
     varchar text
     boolean done "défaut faux"
@@ -107,19 +112,19 @@ uuid id PK
   }
   %% Démarches
   step_labels {
-uuid step_id PK, FK "ON DELETE CASCADE"
+    uuid step_id PK, FK "ON DELETE CASCADE"
     enum label PK "documents, appointment, mail, urgent"
   }
   %% Démarches
   procedure_members {
-uuid procedure_id PK, FK "ON DELETE CASCADE"
+    uuid procedure_id PK, FK "ON DELETE CASCADE"
     uuid share_id PK, FK "la relation de partage · ON DELETE CASCADE"
     enum permission "view, edit"
     timestamp created_at
   }
   %% Démarches
   appointments {
-uuid id PK
+    uuid id PK
     uuid user_id FK "ON DELETE CASCADE"
     uuid procedure_id FK "NULL · ON DELETE SET NULL"
     varchar title
@@ -130,7 +135,7 @@ uuid id PK
   }
   %% Coffre
   folders {
-uuid id PK
+    uuid id PK
     uuid user_id FK "ON DELETE CASCADE"
     varchar name "Fac, Bilans, MDPH, PAP et PPS, RQTH..."
     varchar color
@@ -138,7 +143,7 @@ uuid id PK
   }
   %% Coffre
   documents {
-uuid id PK
+    uuid id PK
     uuid folder_id FK "ON DELETE CASCADE · le service efface aussi le fichier stocké"
     varchar name
     enum type "pdf, image, text"
@@ -150,36 +155,35 @@ uuid id PK
   }
   %% Coffre
   document_shares {
-uuid document_id PK, FK "ON DELETE CASCADE"
+    uuid document_id PK, FK "ON DELETE CASCADE"
     uuid share_id PK, FK "la relation de partage, avec ou sans compte · ON DELETE CASCADE"
     timestamp created_at
   }
   %% Carte de besoins
   need_cards {
-uuid id PK
-    uuid user_id FK, UK "une carte par user · ON DELETE CASCADE"
+    uuid user_id PK, FK "clé primaire = 1 seule carte par user, comme settings · ON DELETE CASCADE"
     varchar school "NULL"
     timestamp updated_at
   }
   %% Carte de besoins
   needs {
-uuid id PK
-    uuid card_id FK "ON DELETE CASCADE"
+    uuid id PK
+    uuid user_id FK "la carte · ON DELETE CASCADE"
     varchar text "ex. Du temps en plus aux examens"
     boolean visible "défaut vrai · visible sur la carte ou non"
     int position "ordre sur la carte"
   }
   %% Carte de besoins
   need_suggestions {
-uuid id PK
+    uuid id PK
     enum life_stage "primary, middle_school, high_school, higher_ed, working"
     varchar text "besoin proposé, copié dans needs quand il est choisi"
     int position
   }
   %% Carte de besoins
   card_links {
-uuid id PK
-    uuid card_id FK "ON DELETE CASCADE"
+    uuid id PK
+    uuid user_id FK "la carte · ON DELETE CASCADE"
     varchar token_hash UK "empreinte du lien passdys.fr/c/..."
     timestamp expires_at "24 h, 7 jours ou 30 jours"
     boolean active "défaut vrai · faux après Arrêter"
@@ -187,14 +191,14 @@ uuid id PK
   }
   %% Lieux et annuaire
   saved_places {
-uuid user_id PK, FK "ON DELETE CASCADE"
+    uuid user_id PK, FK "ON DELETE CASCADE"
     enum source PK "google, annuaire_sante"
     varchar place_id PK "identifiant du lieu chez la source, seul champ que Google autorise à stocker"
     timestamp created_at
   }
   %% Boutique
   articles {
-uuid id PK
+    uuid id PK
     enum category "read, write, count, organize, calm, app"
     varchar title
     text description
@@ -205,12 +209,12 @@ uuid id PK
   }
   %% Boutique
   article_dys_types {
-uuid article_id PK, FK "ON DELETE CASCADE"
+    uuid article_id PK, FK "ON DELETE CASCADE"
     enum dys_type PK "dyslexia, dysorthographia, dysgraphia, dyspraxia, dyscalculia"
   }
   %% Boutique
   offers {
-uuid id PK
+    uuid id PK
     uuid article_id FK "ON DELETE CASCADE"
     varchar merchant "ex. Hop'Toys"
     decimal price "0 si gratuit"
@@ -219,13 +223,13 @@ uuid id PK
   }
   %% Boutique
   list_items {
-uuid user_id PK, FK "ON DELETE CASCADE"
+    uuid user_id PK, FK "ON DELETE CASCADE"
     uuid article_id PK, FK "ON DELETE CASCADE"
     timestamp created_at
   }
   %% Outils de Lio
   discussions {
-uuid id PK
+    uuid id PK
     uuid user_id FK "ON DELETE CASCADE"
     enum tool "chat, homework"
     varchar subject "NULL · pour les devoirs, ex. Maths"
@@ -233,7 +237,7 @@ uuid id PK
   }
   %% Outils de Lio
   messages {
-uuid id PK
+    uuid id PK
     uuid discussion_id FK "ON DELETE CASCADE"
     enum author "user, lio"
     text text
