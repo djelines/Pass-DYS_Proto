@@ -34,6 +34,7 @@ erDiagram
   need_cards ||--o{ card_links : "est partagée par"
   %% Lieux et annuaire
   users ||--o{ saved_places : "garde des lieux"
+  places ||--o{ saved_places : "est gardé"
   %% Boutique
   articles ||--o{ article_dys_types : "est pensé pour"
   articles ||--|{ offers : "est vendu par"
