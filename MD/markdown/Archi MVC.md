@@ -176,15 +176,15 @@ Les tables reprennent celles du dossier `Base de données/` du dépôt Proto, tr
 
 | Feature | Dossier | Vue (web) | Tables |
 | --- | --- | --- | --- |
-| Démarches | `procedures/` | liste, tableau 4 colonnes, étape | procedures, columns, steps, checklist_items, labels, step_labels, procedure_members, step_assignees |
+| Démarches | `procedures/` | liste, tableau 4 colonnes, étape | procedure_templates, template_steps, procedures, steps, checklist_items, step_labels, procedure_members, appointments |
 | Calendrier | `calendar/` | mois, ajout, import .ics | appointments |
-| Carte de besoins | `needs/` | carte, plein écran, QR | need_cards, needs, card_links |
+| Carte de besoins | `needs/` | carte, plein écran, QR | need_cards, needs, need_suggestions, card_links |
 | Coffre | `vault/` | dossiers, envoi, partage | folders, documents, document_shares |
 | Autour de moi | `places/` | carte, annuaire, fiche lieu | saved_places |
 | Lio | `lio/` | discussion | discussions, messages |
 | Outils | `tools/` | 8 pages d'outils | discussions, messages (devoirs) |
 | Boutique | `shop/` | rayons, article, ma liste | articles, article_dys, offers, list_items |
 | Réglages | `settings/` | confort, voix, rappels, points, partage, données | settings, space_shares |
-| Utilisateur | `auth/` | connexion, inscription | users, difficulties, user_difficulties |
+| Utilisateur | `auth/` | connexion, inscription | users, user_difficulties |
 
 Les 8 outils dans `tools/` : `write-email/`, `homework/`, `read/`, `write/`, `calculate/`, `organize/`, `rephrase/`, `practice/`.

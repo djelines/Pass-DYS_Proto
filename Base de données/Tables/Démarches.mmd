@@ -1,62 +1,78 @@
 ---
-title: Pass'Dys - Tables des démarches
+title: "Pass'Dys - Tables des démarches · tout est NOT NULL sauf NULL · enum = liste fermée"
 ---
 erDiagram
+  procedure_templates {
+    uuid id PK
+    varchar name "Aménagement d'examens, PAP, PPS, Dossier MDPH, RQTH, Aménagement de poste"
+    enum life_stage "NULL si proposé à tous · primary, middle_school, high_school, higher_ed, working"
+    varchar source_url "service-public.fr, monparcourshandicap.gouv.fr, agefiph.fr"
+  }
+  template_steps {
+    uuid id PK
+    uuid template_id FK "ON DELETE CASCADE"
+    varchar title "ex. Rassembler les bilans"
+    text description "NULL"
+    enum label "NULL · documents, appointment, mail, urgent"
+    int due_in_days "NULL · échéance = date de création + n jours"
+    int position
+  }
   procedures {
     uuid id PK
-    uuid user_id FK "créateur"
+    uuid owner_id FK "créateur · ON DELETE CASCADE"
+    uuid template_id FK "NULL si démarche libre · ON DELETE SET NULL"
     varchar name
-    varchar template "exams, pap, pps, mdph, rqth, workplace, other"
-  }
-  columns {
-    uuid id PK
-    uuid procedure_id FK
-    varchar name "À faire, En cours, En attente, Fait"
-    int position
-    boolean is_done "vrai pour Fait"
+    varchar source_url "NULL si démarche libre · copiée du modèle"
+    timestamp created_at
+    timestamp updated_at
   }
   steps {
     uuid id PK
-    uuid column_id FK
+    uuid procedure_id FK "ON DELETE CASCADE"
+    enum status "todo, in_progress, waiting, done · remplace la table columns"
+    int position "ordre dans la colonne"
     varchar title
-    text description
-    date due_date
-    int position
+    text description "NULL"
+    date due_date "NULL"
+    uuid assignee_id FK "NULL · responsable · ON DELETE SET NULL"
+    uuid document_id FK "NULL · document du coffre · ON DELETE SET NULL"
+    timestamp reminder_sent_at "NULL · évite d'envoyer le rappel deux fois"
+    timestamp created_at
+    timestamp updated_at
   }
   checklist_items {
     uuid id PK
-    uuid step_id FK
+    uuid step_id FK "ON DELETE CASCADE"
     varchar text
-    boolean done
-  }
-  labels {
-    uuid id PK
-    uuid procedure_id FK
-    varchar name "Documents, Rendez-vous, Urgent..."
-    varchar color
+    boolean done "défaut faux"
+    int position
   }
   step_labels {
-    uuid step_id PK, FK
-    uuid label_id PK, FK
+    uuid step_id PK, FK "ON DELETE CASCADE"
+    enum label PK "documents, appointment, mail, urgent"
   }
   procedure_members {
-    uuid procedure_id PK, FK
-    uuid user_id PK, FK
-    varchar permission "edit, view"
-  }
-  step_assignees {
-    uuid step_id PK, FK
-    uuid user_id PK, FK
+    uuid procedure_id PK, FK "ON DELETE CASCADE"
+    uuid share_id PK, FK "la relation de partage · ON DELETE CASCADE"
+    enum permission "view, edit"
+    timestamp created_at
   }
   appointments {
     uuid id PK
-    uuid user_id FK
-    uuid procedure_id FK "facultatif"
+    uuid user_id FK "ON DELETE CASCADE"
+    uuid procedure_id FK "NULL · ON DELETE SET NULL"
     varchar title
-    date date
-    time time
-    varchar location
+    timestamp starts_at "date et heure ensemble"
+    varchar location "NULL"
+    timestamp reminder_sent_at "NULL · évite d'envoyer le rappel deux fois"
+    timestamp created_at
   }
   users {
+    uuid id PK
+  }
+  documents {
+    uuid id PK
+  }
+  space_shares {
     uuid id PK
   }

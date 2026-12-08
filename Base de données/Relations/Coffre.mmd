@@ -5,4 +5,4 @@ erDiagram
   users ||--o{ folders : "a ses dossiers"
   folders ||--o{ documents : "contient"
   documents ||--o{ document_shares : "est partagé avec"
-  users ||--o{ document_shares : "peut voir"
+  space_shares ||--o{ document_shares : "donne accès à"

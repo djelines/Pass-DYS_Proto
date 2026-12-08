@@ -1,11 +1,12 @@
 ---
-title: Pass'Dys - Tables des lieux et de l'annuaire
+title: "Pass'Dys - Tables des lieux et de l'annuaire · tout est NOT NULL sauf NULL · enum = liste fermée"
 ---
 erDiagram
   saved_places {
-    uuid user_id PK, FK
-    varchar source PK "google, annuaire_sante"
+    uuid user_id PK, FK "ON DELETE CASCADE"
+    enum source PK "google, annuaire_sante"
     varchar place_id PK "identifiant du lieu chez la source, seul champ que Google autorise à stocker"
+    timestamp created_at
   }
   users {
     uuid id PK

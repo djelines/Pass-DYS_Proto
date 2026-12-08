@@ -2,16 +2,15 @@
 title: Pass'Dys - Relations des tables des démarches
 ---
 erDiagram
+  procedure_templates ||--|{ template_steps : "prévoit"
+  procedure_templates |o--o{ procedures : "sert de modèle à"
   users ||--o{ procedures : "crée"
-  procedures ||--|{ columns : "est rangée en"
-  columns ||--o{ steps : "contient"
+  procedures ||--o{ steps : "contient"
   steps ||--o{ checklist_items : "a une liste à cocher"
-  procedures ||--o{ labels : "a ses étiquettes"
   steps ||--o{ step_labels : "porte"
-  labels ||--o{ step_labels : "classe"
+  users |o--o{ steps : "est responsable de"
+  documents |o--o{ steps : "est joint à"
   procedures ||--o{ procedure_members : "est partagée avec"
-  users ||--o{ procedure_members : "est membre de"
-  steps ||--o{ step_assignees : "est confiée à"
-  users ||--o{ step_assignees : "s'occupe de"
+  space_shares ||--o{ procedure_members : "donne accès à"
   users ||--o{ appointments : "prévoit"
   procedures |o--o{ appointments : "peut être liée à"

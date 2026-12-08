@@ -1,32 +1,33 @@
 ---
-title: Pass'Dys - Tables de la boutique
+title: "Pass'Dys - Tables de la boutique · tout est NOT NULL sauf NULL · enum = liste fermée"
 ---
 erDiagram
   articles {
     uuid id PK
-    varchar category "read, write, count, organize, calm, app"
+    enum category "read, write, count, organize, calm, app"
     varchar title
     text description
-    text highlights "un par ligne"
-    varchar photo "facultatif"
-    varchar photo_credit "facultatif, auteur et licence"
+    text highlights "NULL · un par ligne"
+    varchar photo "NULL"
+    varchar photo_credit "NULL · auteur et licence, obligatoire si photo"
     date price_checked_at
   }
   article_dys_types {
-    uuid article_id PK, FK
-    varchar dys_type PK "dyslexia, dysorthographia, dysgraphia, dyspraxia, dyscalculia"
+    uuid article_id PK, FK "ON DELETE CASCADE"
+    enum dys_type PK "dyslexia, dysorthographia, dysgraphia, dyspraxia, dyscalculia"
   }
   offers {
     uuid id PK
-    uuid article_id FK
+    uuid article_id FK "ON DELETE CASCADE"
     varchar merchant "ex. Hop'Toys"
     decimal price "0 si gratuit"
     varchar url
-    varchar detail "ex. Lot de 10"
+    varchar detail "NULL · ex. Lot de 10"
   }
   list_items {
-    uuid user_id PK, FK
-    uuid article_id PK, FK
+    uuid user_id PK, FK "ON DELETE CASCADE"
+    uuid article_id PK, FK "ON DELETE CASCADE"
+    timestamp created_at
   }
   users {
     uuid id PK

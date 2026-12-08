@@ -1,28 +1,33 @@
 ---
-title: Pass'Dys - Tables du coffre
+title: "Pass'Dys - Tables du coffre · tout est NOT NULL sauf NULL · enum = liste fermée"
 ---
 erDiagram
   folders {
     uuid id PK
-    uuid user_id FK
+    uuid user_id FK "ON DELETE CASCADE"
     varchar name "Fac, Bilans, MDPH, PAP et PPS, RQTH..."
     varchar color
+    timestamp created_at
   }
   documents {
     uuid id PK
-    uuid folder_id FK
+    uuid folder_id FK "ON DELETE CASCADE · le service efface aussi le fichier stocké"
     varchar name
-    varchar type "pdf, image, text"
+    enum type "pdf, image, text"
     int size_kb
-    varchar storage_key "où le fichier est stocké"
+    varchar storage_key UK "où le fichier chiffré est stocké, hors de la base"
     bytea iv "12 octets aléatoires par fichier, pour AES-256-GCM"
     bytea auth_tag "16 octets, prouve que le fichier n'a pas été modifié"
     timestamp added_at "à renouveler après 1 an"
   }
   document_shares {
-    uuid document_id PK, FK
-    uuid user_id PK, FK "personne qui peut le voir"
+    uuid document_id PK, FK "ON DELETE CASCADE"
+    uuid share_id PK, FK "la relation de partage, avec ou sans compte · ON DELETE CASCADE"
+    timestamp created_at
   }
   users {
+    uuid id PK
+  }
+  space_shares {
     uuid id PK
   }

@@ -1,25 +1,33 @@
 ---
-title: Pass'Dys - Tables de la carte de besoins
+title: "Pass'Dys - Tables de la carte de besoins · tout est NOT NULL sauf NULL · enum = liste fermée"
 ---
 erDiagram
   need_cards {
     uuid id PK
-    uuid user_id FK, UK
-    varchar life_stage "primary, middle_school, high_school, higher_ed, working, parent"
-    varchar school "facultatif"
+    uuid user_id FK, UK "une carte par user · ON DELETE CASCADE"
+    varchar school "NULL"
+    timestamp updated_at
   }
   needs {
     uuid id PK
-    uuid card_id FK
+    uuid card_id FK "ON DELETE CASCADE"
     varchar text "ex. Du temps en plus aux examens"
-    boolean visible "visible sur la carte ou non"
+    boolean visible "défaut vrai · visible sur la carte ou non"
+    int position "ordre sur la carte"
+  }
+  need_suggestions {
+    uuid id PK
+    enum life_stage "primary, middle_school, high_school, higher_ed, working"
+    varchar text "besoin proposé, copié dans needs quand il est choisi"
+    int position
   }
   card_links {
     uuid id PK
-    uuid card_id FK
-    varchar token UK "passdys.fr/c/..."
+    uuid card_id FK "ON DELETE CASCADE"
+    varchar token_hash UK "empreinte du lien passdys.fr/c/..."
     timestamp expires_at "24 h, 7 jours ou 30 jours"
-    boolean active "faux après Arrêter"
+    boolean active "défaut vrai · faux après Arrêter"
+    timestamp created_at
   }
   users {
     uuid id PK

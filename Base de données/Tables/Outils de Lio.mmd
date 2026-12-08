@@ -1,21 +1,22 @@
 ---
-title: Pass'Dys - Tables des outils de Lio
+title: "Pass'Dys - Tables des outils de Lio · tout est NOT NULL sauf NULL · enum = liste fermée"
 ---
 erDiagram
   discussions {
     uuid id PK
-    uuid user_id FK
-    varchar tool "chat, homework"
-    varchar subject "pour les devoirs, ex. Maths"
+    uuid user_id FK "ON DELETE CASCADE"
+    enum tool "chat, homework"
+    varchar subject "NULL · pour les devoirs, ex. Maths"
     timestamp created_at
   }
   messages {
     uuid id PK
-    uuid discussion_id FK
-    varchar author "user, lio"
+    uuid discussion_id FK "ON DELETE CASCADE"
+    enum author "user, lio"
     text text
-    varchar type "facultatif : instruction, simple, step, hint, end"
-    varchar suggested_tool "facultatif : read, calculate, write..."
+    enum type "NULL · instruction, simple, step, hint, end"
+    enum suggested_tool "NULL · read, calculate, write..."
+    timestamp created_at "remet la discussion dans l'ordre"
   }
   users {
     uuid id PK
