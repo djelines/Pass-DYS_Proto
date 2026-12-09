@@ -16,7 +16,7 @@ Les personas sont ceux de l'Analyse Agile : **Lucas** (14 ans, collégien), **Ma
 
 Pass'Dys est un **compagnon numérique pour les personnes dys** (dyslexie, dyscalculie, dysphasie, dyspraxie, dysgraphie). Il les accompagne **du primaire jusqu'à l'emploi**, sur téléphone et sur ordinateur, et embarque le parent quand il y en a un.
 
-Ce qui le distingue : les outils existants s'arrêtent au bac. À la fac, il faut tout refaire ; au travail, cela s'appelle la RQTH, et personne ne prévient. Pass'Dys suit **la personne**, pas l'établissement.
+Ce qui le distingue : les outils existants s'arrêtent au bac. À la fac, les aménagements ne suivent pas automatiquement et il faut refaire une demande ; au travail, cela s'appelle la RQTH, et personne ne prévient. Pass'Dys suit **la personne**, pas l'établissement.
 
 Principe fondateur : on affiche **des besoins concrets, jamais un diagnostic**.
 

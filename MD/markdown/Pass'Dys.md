@@ -20,7 +20,7 @@ Et puis arrive le bac. Et là, plus rien.
 |  | Ce qu'il faut faire | Ce qui bloque |
 | --- | --- | --- |
 | **Primaire, collège, lycée** | PAP, PPS, dossier MDPH | Les parents portent tout, seuls, sans mode d'emploi |
-| **Études supérieures** | Tout recommencer auprès d'un service handicap inconnu | Personne ne prévient que les droits ne suivent pas |
+| **Études supérieures** | Refaire une demande d'aménagements auprès du service handicap | Personne ne prévient que les droits ne suivent pas |
 | **Travail** | RQTH, aménagement de poste | Le sujet devient invisible, et illégitime à demander |
 
 **À 18 ans, les outils s'arrêtent. Pas les troubles.**
