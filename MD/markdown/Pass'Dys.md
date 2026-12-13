@@ -100,7 +100,7 @@ Son père voit l'étape passer en « fait » depuis son téléphone.
 
 ## Où ça en est
 
-La maquette Figma compte 24 écrans pour l'application, 8 pour l'inscription, et la vitrine.
+Un **prototype cliquable** est en ligne (https://djelines.github.io/Pass-DYS_Proto/) : la vitrine, l'inscription en cinq étapes, et l'application complète (démarches, carte de besoins, coffre, Autour de moi, Lio et ses huit outils, boutique, réglages), sur ordinateur, tablette et téléphone. La maquette Figma compte 24 écrans pour l'application et 8 pour l'inscription.
 
 Le développement se fait cette année : une application web installable sur téléphone, une API sécurisée en couches, des documents chiffrés, et une IA interchangeable, de l'API au modèle local, sans toucher au métier.
 

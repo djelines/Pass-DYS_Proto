@@ -68,6 +68,7 @@ Pas encore tranché. Pistes retenues : publicité et version payante (coffre, r�
 
 ## Où ça en est
 
+- Prototype cliquable en ligne : https://djelines.github.io/Pass-DYS_Proto/ (vitrine, inscription, application, informations légales).
 - Maquette Figma : 24 écrans de l'application, 8 de l'inscription, et la vitrine.
 - Analyse : personas, empathy maps, elevator pitch, impact mapping et arbre fonctionnel dans `Analyse Agile/`.
 
