@@ -1,7 +1,5 @@
 # IA : Lio
 
-D'après le prototype en ligne (https://djelines.github.io/Pass-DYS_Proto/).
-
 ## Le principe
 
 Même personnage, même voix, même personnalité pour tout le monde. Lio ne change pas de « mode » selon le profil dys : il a 15 missions, rattachées aux écrans de l'application (« Demander à Lio » et les huit outils). Ce qui change d'une mission à l'autre, c'est la consigne envoyée au modèle, les exemples et les fiches officielles, pas le profil de la personne.

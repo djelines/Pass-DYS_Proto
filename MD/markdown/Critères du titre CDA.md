@@ -9,7 +9,7 @@
 
 ## AT 2 — Concevoir et développer une application organisée en couches
 
-- [ ]  **CP 5 · Analyser et maquetter** — fait : constat, personas, empathy maps, elevator pitch, impact mapping, arbre fonctionnel, maquette Figma (24 écrans de l'application, 8 de l'inscription, la vitrine), prototype cliquable en ligne
+- [ ]  **CP 5 · Analyser et maquetter** — fait : constat, personas, empathy maps, elevator pitch, impact mapping, arbre fonctionnel, maquette Figma (24 écrans de l'application, 8 de l'inscription, la vitrine)
 - [ ]  **CP 6 · Architecture logicielle** — couches présentation / métier / données, stratégie de sécurité, éco-conception → *preuve : schéma + dossier de conception*
 - [ ]  **CP 7 · Base de données relationnelle** — MCD, MPD, droits d'accès, jeux d'essai → *preuve : schémas + scripts SQL*
 - [ ]  **CP 8 · Accès aux données SQL** — requêtes préparées, transactions. Pas de NoSQL : les référents ont validé PostgreSQL seul (9 oct. 2026) → *preuve : code d'accès aux données*
