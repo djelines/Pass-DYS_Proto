@@ -113,6 +113,8 @@ api/src/
 
 Chaque feature suit le même modèle que `procedures/` : module, controller, service, repository.
 
+`auth/` contient aussi `jwt.strategy.ts` : la stratégie Passport qui vérifie le jeton JWT des routes protégées.
+
 ## Arborescence du commun : shared/
 
 C'est le **Modèle commun** : les schémas Zod, utilisés à la fois par web et par api.
