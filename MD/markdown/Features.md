@@ -2,7 +2,7 @@
 
 # Les features de Pass'Dys
 
-### 6 parties, 1 socle, 3 rôles, 4 parcours complets
+### 6 parties, 1 socle, 2 profils, 4 parcours complets
 
 </div>
 
@@ -19,7 +19,7 @@
 7. [Lio](#5-lio--8-outils)
 8. [Boutique dys](#6-boutique-dys)
 9. [Socle et partage](#7-socle-et-partage)
-10. [Les 3 rôles](#les-3-rôles)
+10. [Les 2 profils](#les-2-profils)
 11. [Parcours complets](#parcours-complets)
 12. [Volontairement exclu](#volontairement-exclu)
 
@@ -37,7 +37,7 @@ flowchart TD
     H --> L["<b>Demander à Lio</b>"]
     H --> K["<b>Compte</b>"]
     K --> B["<b>Carte de besoins</b>"]
-    K --> S["<b>Boutique dys</b>"]
+    H --> S["<b>Boutique dys</b>"]
     K --> R["<b>Réglages</b>"]
     K --> P["<b>Partage</b>"]
     L -. ouvre le bon outil .-> O
@@ -53,9 +53,10 @@ flowchart TD
     class O,L lio
 ```
 
-- **Ordinateur** · onglets Accueil, Démarches, Outils, Coffre, Autour de moi, et le bouton « Demander à Lio »
+- **Ordinateur** · onglets Accueil, Démarches, Autour de moi, Coffre, Outils, Boutique, et le bouton « Demander à Lio »
 - **Téléphone** · barre en bas, **Lio au centre**
 - **Accueil** · bonjour, niveau, résumé de la semaine, prochaine étape, les 8 outils
+- **Accès** · tout le monde a accès à toutes les pages, parent compris
 
 ---
 
@@ -66,23 +67,24 @@ flowchart TD
 ```mermaid
 flowchart LR
     W["<b>Lio se présente</b><br/>« C'est parti »"] --> S1["<b>1/5</b><br/>Confort de lecture<br/><i>aperçu en direct</i>"]
-    S1 --> S2["<b>2/5</b><br/>Étape de vie<br/><i>école · études · travail · parent</i>"]
-    S2 --> S3["<b>3/5</b><br/>Difficultés<br/><i>lire · écrire · calculer...</i>"]
+    W -. "« J'ai déjà un carnet »" .-> CO["<b>Connexion</b><br/>mot de passe oublié"] --> H(("Accueil"))
+    S1 --> S2["<b>2/5</b><br/>Pour qui ?<br/><i>pour moi · pour mon enfant</i>"]
+    S2 --> S3["<b>3/5</b><br/>Difficultés<br/><i>lire · écrire · compter<br/>parler · s'organiser</i>"]
     S3 --> S4["<b>4/5</b><br/>Points<br/><i>oui ou non</i>"]
-    S4 --> S5["<b>5/5</b><br/>E-mail et<br/>mot de passe"]
-    S5 --> Q{"Moins de<br/>15 ans ?"}
-    Q -- oui --> PA["Accord<br/>d'un parent"] --> H(("Accueil"))
-    Q -- non --> H
+    S4 --> S5["<b>5/5</b><br/>E-mail, mot de passe,<br/>conditions d'utilisation"]
+    S5 --> H
     style W fill:#97D4D0,stroke:#3E3A63,color:#3E3A63
     style H fill:#34475F,stroke:#34475F,color:#FFFFFF
     classDef etape fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
-    class S1,S2,S3,S4,S5,PA etape
-    style Q fill:#FBE7A1,stroke:#3E3A63,color:#3E3A63
+    class S1,S2,S3,S4,S5,CO etape
 ```
 
 - Le **confort de lecture** choisi à l'étape 1 s'applique tout de suite à toutes les pages suivantes
-- L'**étape de vie** décide des modèles de démarches et des besoins proposés plus tard
-- Les **difficultés** mettent en avant les bons outils de Lio à l'accueil
+- Les étapes **1 et 3** peuvent être passées
+- Un parent peut donner le **prénom de son enfant**, sans obligation
+- Les **difficultés** sont enregistrées, mais l'accueil ne change pas
+- Il faut accepter les **conditions d'utilisation** pour créer le compte
+- **Moins de 15 ans** · l'accord d'un parent sera décidé plus tard
 
 ---
 
@@ -100,19 +102,24 @@ flowchart TD
     D --> P["<b>Membres</b>"]
     D --> C["<b>Calendrier</b>"]
     M --> M1["Aménagement d'examens"]
-    M --> M2["PAP · PPS"]
+    M --> M2["PAP"]
+    M --> M7["PPS"]
     M --> M3["Dossier MDPH"]
     M --> M4["RQTH"]
     M --> M5["Aménagement de poste"]
     M --> M6["Démarche libre"]
-    T --> T1["4 colonnes"]
+    T --> T1["4 colonnes au départ<br/>ajouter, renommer, supprimer"]
     T --> T2["Glisser une étape<br/>avec annulation"]
+    T --> T3["Menu « Déplacer »<br/>sans glisser"]
+    T --> T4["Filtre par personne<br/>toutes · les miennes<br/>celles d'un membre"]
     E --> E1["Échéance"]
     E --> E2["Liste à cocher"]
-    E --> E3["Étiquettes<br/>documents · rendez-vous<br/>courrier · urgent"]
-    E --> E4["Responsable"]
+    E --> E3["Étiquettes<br/>créer (nom et couleur)<br/>ou supprimer"]
+    E --> E4["Un seul responsable<br/>le créateur au départ"]
     E --> E5["Document du coffre"]
-    P --> P1["Parent : voir<br/>ou modifier"]
+    E --> E6["« Rédiger avec Lio »<br/>« Proposer une liste »"]
+    P --> P3["Inviter par e-mail"]
+    P --> P1["Voir ou modifier"]
     P --> P2["Retirer l'accès"]
     C --> C1["Rendez-vous"]
     C --> C2["Import .ics"]
@@ -121,7 +128,7 @@ flowchart TD
     classDef n1 fill:#D2E2F6,stroke:#3E3A63,color:#3E3A63
     classDef n2 fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
     class M,T,E,P,C n1
-    class M1,M2,M3,M4,M5,M6,T1,T2,E1,E2,E3,E4,E5,P1,P2,C1,C2,C3 n2
+    class M1,M2,M3,M4,M5,M6,M7,T1,T2,T3,T4,E1,E2,E3,E4,E5,E6,P1,P2,P3,C1,C2,C3 n2
 ```
 
 ### La vie d'une étape
@@ -140,23 +147,27 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    M["Choisir le modèle<br/><b>Dossier MDPH</b>"] --> G["L'appli crée 6 étapes<br/>avec documents et échéances"]
-    G --> E1["1. Rassembler les bilans<br/><i>étiquette documents</i>"]
-    E1 --> E2["2. Certificat médical<br/><i>rendez-vous médecin</i>"]
-    E2 --> E3["3. Remplir le formulaire Cerfa<br/><i>source : monparcourshandicap.gouv.fr</i>"]
-    E3 --> E4["4. Projet de vie<br/><i>Lio aide à le rédiger</i>"]
-    E4 --> E5["5. Envoyer le dossier<br/><i>étiquette courrier</i>"]
-    E5 --> E6["6. Attendre la réponse<br/><i>colonne En attente</i>"]
-    E6 --> F(("<b>Fait</b>"))
+    M["Choisir le modèle<br/><b>Dossier MDPH</b>"] --> G["L'appli crée 5 étapes<br/>avec documents et échéances"]
+    G --> E1["1. Remplir le formulaire<br/><i>Cerfa 15692, Lio aide à rédiger</i>"]
+    E1 --> E2["2. Certificat médical<br/><i>Cerfa 15695, moins d'un an</i>"]
+    E2 --> E3["3. Rassembler les pièces<br/><i>identité, domicile</i>"]
+    E3 --> E4["4. Déposer le dossier<br/><i>en ligne, par courrier ou sur place</i>"]
+    E4 --> E5["5. Attendre la réponse<br/><i>colonne En attente</i>"]
+    E5 --> F(("<b>Fait</b>"))
     style M fill:#3B64A8,stroke:#3B64A8,color:#FFFFFF
     style F fill:#97D4D0,stroke:#3E3A63,color:#3E3A63
     classDef st fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
-    class G,E1,E2,E3,E4,E5,E6 st
+    class G,E1,E2,E3,E4,E5 st
 ```
 
-- La **source officielle** est toujours affichée : service-public.fr, monparcourshandicap.gouv.fr, agefiph.fr
+> Étapes tirées de [service-public.gouv.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/R19993) et de [monparcourshandicap.gouv.fr](https://www.monparcourshandicap.gouv.fr/aides/le-depot-du-dossier-et-le-traitement-de-la-demande-par-la-maison-departementale-des-personnes).
+
+- Les **7 modèles** sont visibles par tout le monde
+- La **source officielle** est toujours affichée, et reprise dans le texte de « Rédiger avec Lio » : service-public.gouv.fr, monparcourshandicap.gouv.fr, agefiph.fr
 - La **prochaine étape** et la progression remontent à l'accueil
-- Le parent voit ou modifie **démarche par démarche**, si la personne le décide
+- Une démarche **appartient à la personne qui l'a créée**. Elle peut la partager, en lecture ou en modification, démarche par démarche
+- On peut **supprimer** une démarche, une étape ou un rendez-vous
+- L'appli **prévient** si deux démarches ont le même nom
 
 ---
 
@@ -169,14 +180,14 @@ flowchart TD
     B(("<b>Carte de besoins</b>")) --> E["<b>Contenu</b>"]
     B --> V["<b>Affichage</b>"]
     B --> S["<b>Partage</b>"]
-    E --> E1["Besoins proposés<br/>selon l'étape de vie"]
+    E --> E1["Besoins proposés<br/>selon la situation choisie<br/>sur la carte"]
     E --> E2["Activer · désactiver"]
     E --> E3["Écrire les siens"]
     V --> V1["Aperçu"]
     V --> V2["Plein écran"]
     V --> V3["Carte de l'enfant<br/>pour le parent"]
     S --> S1["QR code"]
-    S --> S2["Lien privé daté<br/>et désactivable"]
+    S --> S2["Lien privé désactivable<br/>24 heures, 7 jours<br/>ou 30 jours"]
     S --> S3["PDF"]
     style B fill:#6552C9,stroke:#6552C9,color:#FFFFFF
     classDef n1 fill:#D2E2F6,stroke:#3E3A63,color:#3E3A63
@@ -209,20 +220,23 @@ flowchart TD
     D --> D3["MDPH"]
     D --> D4["PAP et PPS"]
     D --> D5["RQTH"]
+    D --> D6["Nouveau dossier<br/>nom et couleur"]
     A --> A1["Photo"]
-    A --> A2["Fichier"]
+    A --> A2["Fichier<br/>ou glisser-déposer"]
     A --> A3["Accord pour<br/>les données de santé"]
     T --> T1["Recherche"]
     T --> T2["Filtres : tous,<br/>partagés, à renouveler"]
     T --> T3["Aperçu ·<br/>téléchargement"]
+    T --> T4["Écouter<br/>un document"]
     P --> P1["Document<br/>par document"]
     P --> P2["Qui a accès"]
     P --> P3["Retirer l'accès"]
+    P --> P4["« Ce que voit telle personne »<br/>tous ses accès<br/>au même endroit"]
     style C fill:#8A6412,stroke:#8A6412,color:#FFFFFF
     classDef n1 fill:#FBE7A1,stroke:#3E3A63,color:#3E3A63
     classDef n2 fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
     class D,A,T,P n1
-    class D1,D2,D3,D4,D5,A1,A2,A3,T1,T2,T3,P1,P2,P3 n2
+    class D1,D2,D3,D4,D5,D6,A1,A2,A3,T1,T2,T3,T4,P1,P2,P3,P4 n2
 ```
 
 ```mermaid
@@ -236,6 +250,9 @@ flowchart LR
 ```
 
 - **Chiffré** et privé par défaut
+- L'**accord pour les données de santé** est demandé au moment d'ajouter le document
+- Un document peut être **renommé, déplacé ou supprimé**, avec annulation
+- Un document du coffre peut être **joint à une étape** d'une démarche
 - Un document de plus d'un an passe dans le filtre **à renouveler**
 - Données fictives pour la démo, avec la mention « HDS non implémenté en MVP »
 
@@ -249,7 +266,7 @@ flowchart LR
 flowchart TD
     A(("<b>Autour de moi</b>")) --> F["<b>Familles</b>"]
     A --> V["<b>Vues</b>"]
-    A --> X["<b>Filtres</b>"]
+    A --> X["<b>Recherche<br/>et filtres</b>"]
     A --> K["<b>Fiche d'un lieu</b>"]
     F --> F1["Soignants"]
     F --> F2["Bilans"]
@@ -258,20 +275,22 @@ flowchart TD
     F --> F5["Associations"]
     V --> V1["Carte<br/>géolocalisation, distance"]
     V --> V2["Annuaire"]
+    X --> X5["Recherche par nom,<br/>métier ou adresse"]
     X --> X1["Ouvert maintenant"]
     X --> X2["Nouveaux patients"]
     X --> X3["Secteur 1"]
     X --> X4["Tiers payant"]
-    K --> K1["Adresse, horaires"]
+    K --> K1["Adresse, horaires<br/>de toute la semaine"]
     K --> K2["Services"]
     K --> K3["Appeler"]
     K --> K4["Itinéraire"]
     K --> K5["Prendre rendez-vous<br/>lien sortant"]
+    K --> K6["Partager le lieu"]
     style A fill:#B4533A,stroke:#B4533A,color:#FFFFFF
     classDef n1 fill:#F9CDB7,stroke:#3E3A63,color:#3E3A63
     classDef n2 fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
     class F,V,X,K n1
-    class F1,F2,F3,F4,F5,V1,V2,X1,X2,X3,X4,K1,K2,K3,K4,K5 n2
+    class F1,F2,F3,F4,F5,V1,V2,X1,X2,X3,X4,X5,K1,K2,K3,K4,K5,K6 n2
 ```
 
 - Données : **Annuaire Santé**, **data.gouv.fr**, **Bibliothèques Sonores**, puis tri à la main
@@ -300,13 +319,13 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    L(("<b>Lio</b>")) --> M["<b>Écrire un mail</b><br/>destinataire, objectif,<br/>idée, ton"]
+    L(("<b>Lio</b>")) --> M["<b>Écrire un mail</b><br/>destinataire, objectif,<br/>idée, ton, longueur,<br/>pièces jointes du coffre"]
     L --> D["<b>Faire mes devoirs</b><br/>consigne pas à pas,<br/>sans faire le devoir"]
-    L --> R["<b>Lire</b><br/>voix haute, simplifier,<br/>résumer · <i>dyslexie</i>"]
+    L --> R["<b>Lire</b><br/>voix haute, simplifier, résumer,<br/>syllabes en couleur,<br/>une ligne à la fois · <i>dyslexie</i>"]
     L --> E["<b>Écrire</b><br/>dictée corrigée,<br/>fautes expliquées · <i>dysgraphie</i>"]
     L --> C["<b>Calculer</b><br/>calcul, facture,<br/>tableau · <i>dyscalculie</i>"]
     L --> O["<b>Organiser</b><br/>tâche en étapes<br/>à cocher · <i>dyspraxie</i>"]
-    L --> F["<b>Reformuler</b><br/>idée en vrac,<br/>version longue et courte · <i>dysphasie</i>"]
+    L --> F["<b>Reformuler</b><br/>idée en vrac,<br/>version longue et courte,<br/>phrases prêtes à dire · <i>dysphasie</i>"]
     L --> S["<b>S'entraîner</b><br/>jeu de rôle<br/>et conseils"]
     style L fill:#2F7F77,stroke:#2F7F77,color:#FFFFFF
     classDef outil fill:#97D4D0,stroke:#3E3A63,color:#3E3A63
@@ -317,7 +336,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    C["Choisir le scénario<br/><b>Entretien d'embauche</b>"] --> Q["Lio joue<br/>le recruteur"] --> A["La personne<br/>répond à l'oral"] --> F["Lio conseille<br/>« essaie plus court »"] --> B["Bilan :<br/>3 points forts,<br/>1 à travailler"]
+    C["Choisir le scénario<br/><b>Entretien d'embauche</b>"] --> Q["Lio joue<br/>le recruteur"] --> A["La personne<br/>répond à l'oral"] --> F["Lio conseille<br/>« essaie plus court »"] --> B["Bilan<br/><i>à définir plus tard</i>"]
     style C fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
     style Q fill:#97D4D0,stroke:#3E3A63,color:#3E3A63
     style A fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
@@ -325,10 +344,13 @@ flowchart LR
     style B fill:#FBE7A1,stroke:#3E3A63,color:#3E3A63
 ```
 
-- Scénarios : **service handicap**, **orthophoniste**, **entretien d'embauche**, **RQTH chez Cap emploi**
+- **Demander à Lio** · discussion libre, avec l'historique des discussions, aussi pour les devoirs
+- **Écrire un mail** · variantes plus court, plus formel, plus simple
+- **Lire** · les mots difficiles sont expliqués
+- **S'entraîner** · service handicap, orthophoniste, entretien d'embauche, RQTH chez Cap emploi, ou un rendez-vous de son choix
 - Garde-fous : clé côté serveur, limite par jour, ni profil ni coffre envoyés au modèle
 - L'écran dit clairement que **Lio est une IA**
-- Le parent **n'a pas accès** aux outils
+- **Tout le monde a accès** aux outils, parent compris
 
 ---
 
@@ -338,17 +360,19 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    R["<b>6 rayons</b>"] --> F["Filtres<br/>type de dys · prix"] --> P["<b>Fiche produit</b><br/>description,<br/>fourchette de prix"] --> M["Liens vers<br/>les marchands"]
-    P --> L["Ajouter à<br/><b>Ma liste</b>"]
+    R["<b>6 rayons</b>"] --> F["Recherche, tri par prix<br/>filtres type de dys,<br/>prix, gratuit"] --> P["<b>Fiche produit</b><br/>description,<br/>fourchette de prix"] --> M["Liens vers<br/>les marchands"]
+    P --> L["<b>Ma liste</b><br/>total estimé, copie"]
+    P --> V["Articles souvent<br/>utilisés avec"]
     style R fill:#D2E2F6,stroke:#3E3A63,color:#3E3A63
     style F fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
     style P fill:#FBE7A1,stroke:#3E3A63,color:#3E3A63
     style M fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
     style L fill:#97D4D0,stroke:#3E3A63,color:#3E3A63
+    style V fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
 ```
 
 - **Aucune vente** : pas de conflit d'intérêt
-- Réservée au **parent** et à l'**adulte**
+- Ouverte à **tout le monde**, avec son onglet dans la barre du haut
 
 ---
 
@@ -363,8 +387,12 @@ flowchart TD
     C --> C1["Police : Atkinson,<br/>Figtree, OpenDyslexic"]
     C --> C2["Taille, espacement,<br/>contraste, thème"]
     C --> C3["Guide de lecture,<br/>animations réduites"]
+    C --> C5["Liens soulignés,<br/>grand curseur"]
+    C --> C6["Réglages rapides par âge,<br/>recherche dans les réglages"]
     C --> C4["Voix et vitesse<br/>son coupé par défaut"]
-    P --> P1["Parent · professeur<br/>soignant · invité"]
+    P --> P1["Parent · professeur<br/>soignant · autre"]
+    P --> P3["Au choix : démarches,<br/>rendez-vous, carte,<br/>documents"]
+    P --> P4["Par e-mail ou par lien<br/>de 7 jours"]
     P --> P2["Révocable<br/>à tout moment"]
     G --> G1["Points et niveaux<br/>désactivables"]
     G --> G2["Pas de séries<br/>ni de badges"]
@@ -372,27 +400,33 @@ flowchart TD
     N --> N2["RGPD : export<br/>et suppression"]
     N --> N3["Pages légales"]
     N --> N4["Comptes inactifs<br/>effacés après 3 ans"]
+    N --> N5["Gestion des cookies"]
+    N --> N6["Raccourcis clavier,<br/>signaler un problème"]
     style S fill:#34475F,stroke:#34475F,color:#FFFFFF
     classDef n1 fill:#D2E2F6,stroke:#3E3A63,color:#3E3A63
     classDef n2 fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
     class C,P,G,N n1
-    class C1,C2,C3,C4,P1,P2,G1,G2,N1,N2,N3,N4 n2
+    class C1,C2,C3,C4,C5,C6,P1,P2,P3,P4,G1,G2,N1,N2,N3,N4,N5,N6 n2
 ```
 
 ---
 
-## Les 3 rôles
+## Les 2 profils
 
 ```mermaid
 flowchart LR
-    E["<b>Enfant</b><br/>primaire · collège · lycée<br/><br/>tutoiement<br/>outils de Lio<br/>sans boutique<br/>sa carte, ses démarches"]
-    A["<b>Adulte</b><br/>études · travail<br/><br/>tutoiement<br/>outils de Lio<br/>boutique<br/>sa carte, ses démarches"]
-    P["<b>Parent</b><br/><br/>vouvoiement<br/>sans outils de Lio<br/>boutique<br/>carte de l'enfant<br/>ce qui est partagé"]
-    P -. suit, si l'enfant le décide .-> E
+    E["<b>Personne dys</b><br/>enfant ou adulte<br/><br/>tutoiement<br/>sa carte, ses démarches"]
+    P["<b>Parent</b><br/><br/>vouvoiement<br/>carte de l'enfant<br/>ce qui est partagé avec lui"]
+    T["<b>Toutes les pages</b><br/>outils de Lio, boutique,<br/>démarches, coffre, lieux"]
+    E --> T
+    P --> T
+    P -. suit, si la personne le décide .-> E
     style E fill:#D2E2F6,stroke:#3E3A63,color:#3E3A63
-    style A fill:#97D4D0,stroke:#3E3A63,color:#3E3A63
     style P fill:#FBE7A1,stroke:#3E3A63,color:#3E3A63
+    style T fill:#97D4D0,stroke:#3E3A63,color:#3E3A63
 ```
+
+- Avoir accès à toutes les pages **ne donne pas accès aux données des autres** : le parent voit seulement ce qui est partagé avec lui
 
 ---
 
@@ -404,8 +438,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A["<b>Inscription</b><br/>police OpenDyslexic, étape collège,<br/>difficulté : lire"] --> B["Accord de son père<br/>Julien"]
-    B --> C["<b>Démarches</b><br/>modèle PAP créé,<br/>père invité en lecture"]
+    A["<b>Inscription</b><br/>police OpenDyslexic,<br/>difficulté : lire"] --> C["<b>Démarches</b><br/>modèle PAP créé,<br/>père invité en lecture"]
     C --> D["<b>Carte de besoins</b><br/>plus de temps, consignes lues"]
     D --> E["Montre la carte en<br/><b>QR code</b> à sa prof"]
     E --> F["<b>Lio · Lire</b><br/>photo de la leçon d'histoire,<br/>lue à voix haute et résumée"]
@@ -414,7 +447,7 @@ flowchart TD
     style A fill:#FBE7A1,stroke:#3E3A63,color:#3E3A63
     style H fill:#97D4D0,stroke:#3E3A63,color:#3E3A63
     classDef st fill:#FFFFFF,stroke:#3E3A63,color:#3E3A63
-    class B,C,D,E,F,G st
+    class C,D,E,F,G st
 ```
 
 ### Manon, 20 ans · étudiante en licence
@@ -443,7 +476,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A["<b>Démarches</b><br/>modèle RQTH"] --> B["Source affichée :<br/>monparcourshandicap.gouv.fr"]
+    A["<b>Démarches</b><br/>modèle RQTH"] --> B["Sources affichées :<br/>monparcourshandicap.gouv.fr<br/>service-public.gouv.fr"]
     B --> C["<b>Autour de moi</b><br/>filtre Bilans adultes,<br/>secteur 1"]
     C --> D["Bilan fait,<br/>rangé dans le <b>Coffre</b>"]
     D --> E["Dossier envoyé,<br/>colonne <b>En attente</b>"]
@@ -464,7 +497,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A["<b>Invitation</b><br/>Lucas partage son espace"] --> B["<b>Accueil parent</b><br/>vouvoiement,<br/>sans outils de Lio"]
+    A["<b>Invitation</b><br/>Lucas partage son espace"] --> B["<b>Accueil parent</b><br/>vouvoiement,<br/>toutes les pages"]
     B --> C["<b>Démarches</b><br/>PAP en lecture,<br/>MDPH en modification"]
     C --> D["Coche l'étape<br/>« Certificat médical »"]
     D --> E["<b>Rappel</b> par e-mail :<br/>dossier MDPH à envoyer"]
