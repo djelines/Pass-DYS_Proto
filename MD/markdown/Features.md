@@ -114,7 +114,7 @@ flowchart TD
     T --> T4["Filtre par personne<br/>toutes · les miennes<br/>celles d'un membre"]
     E --> E1["Échéance"]
     E --> E2["Liste à cocher"]
-    E --> E3["Étiquettes<br/>créer (nom et couleur)<br/>ou supprimer"]
+    E --> E3["Étiquettes<br/>4 par défaut pour tous<br/>+ les siennes (nom et couleur)"]
     E --> E4["Un seul responsable<br/>le créateur au départ"]
     E --> E5["Document du coffre"]
     E --> E6["« Rédiger avec Lio »<br/>« Proposer une liste »"]
@@ -167,7 +167,8 @@ flowchart TD
 - La **prochaine étape** et la progression remontent à l'accueil
 - Une démarche **appartient à la personne qui l'a créée**. Elle peut la partager, en lecture ou en modification, démarche par démarche
 - On peut **supprimer** une démarche, une étape ou un rendez-vous
-- L'appli **prévient** si deux démarches ont le même nom
+- Les **étiquettes** : 4 par défaut (documents, rendez-vous, courrier, urgent), les mêmes pour tout le monde, qu'on ne peut pas supprimer. Chacun peut aussi créer ses propres étiquettes (un nom et une couleur) et les supprimer
+- L'appli **refuse** deux démarches avec le même nom chez la même personne, et le dit clairement
 
 ---
 
